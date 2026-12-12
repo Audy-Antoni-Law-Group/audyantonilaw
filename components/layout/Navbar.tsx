@@ -20,16 +20,16 @@ export default function Navbar({ lang, navigation }: NavbarProps) {
 
     const handleClose = useCallback(() => setIsMenuOpen(false), []);
 
-    // Check if current page contains banner or hero
-    const isPartnerDetailPage =
-        pathname?.includes("/our-people/") &&
-        pathname?.split("/").length > 3 &&
-        pathname?.split("/")[3] !== "";
+    const isCompactBannerPage =
+        (pathname?.includes("/our-people/") ||
+            pathname?.includes("/practice-area/")) &&
+        pathname.split("/").length > 3 &&
+        pathname.split("/")[3] !== "";
 
     // Detect scroll position to change navbar colors and re-sync on route changes
     useEffect(() => {
         const handleScroll = () => {
-            const heroHeightMultiplier = isPartnerDetailPage ? 0.4 : 0.85;
+            const heroHeightMultiplier = isCompactBannerPage ? 0.4 : 0.85;
             const heroHeight = window.innerHeight * heroHeightMultiplier;
             setIsScrolled(window.scrollY > heroHeight);
         };
@@ -38,7 +38,7 @@ export default function Navbar({ lang, navigation }: NavbarProps) {
 
         window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
-    }, [isPartnerDetailPage, pathname]);
+    }, [isCompactBannerPage, pathname]);
 
     const textColorClass = isScrolled ? "text-gray-900" : "text-white";
     const burgerColorClass = isScrolled ? "bg-gray-900" : "bg-white";

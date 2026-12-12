@@ -1,9 +1,19 @@
 import { getDictionary } from "@/utils/get-dictionary";
-import { buildPageMetadata, getPageAlternates } from "@/utils/canonical";
+import {
+    buildPageMetadata,
+    getCanonicalUrl,
+    getPageAlternates,
+} from "@/utils/canonical";
 import { resolveLocale } from "@/utils/i18n";
+import { getPartnerImage } from "@/utils/partner-images";
+import {
+    buildBreadcrumbJsonLd,
+    buildPartnerPersonJsonLd,
+} from "@/utils/structured-data";
 import enDict from "@/dictionaries/en.json";
 import idDict from "@/dictionaries/id.json";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/JsonLd";
 import BatikFooter from "@/components/layout/BatikFooter";
 import PartnerBanner from "@/components/hero/PartnerBanner";
 import PartnerDetailContent from "@/components/our-people/PartnerDetailContent";
@@ -47,8 +57,25 @@ export default async function PartnerDetail({ params }: PageProps) {
     const partner = dict.partners.list.find((p) => p.id === slug);
     if (!partner) notFound();
 
+    const partnerImg = getPartnerImage(partner.id);
+    const breadcrumbData = buildBreadcrumbJsonLd([
+        { name: dict.navigation.home, url: getCanonicalUrl(lang, "") },
+        { name: dict.partners.title, url: getCanonicalUrl(lang, "our-people") },
+        {
+            name: partner.name,
+            url: getCanonicalUrl(lang, `our-people/${partner.id}`),
+        },
+    ]);
+    const personData = buildPartnerPersonJsonLd(
+        lang,
+        partner,
+        partnerImg ? `/images/profiles/${partner.id}.webp` : undefined,
+    );
+
     return (
         <div className="min-h-screen">
+            <JsonLd data={breadcrumbData} />
+            <JsonLd data={personData} />
             <PartnerBanner title={partner.title} name={partner.name} />
             <PartnerDetailContent partner={partner} dict={dict} lang={lang} />
             <BatikFooter />

@@ -1,46 +1,69 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import FadeIn from "@/components/shared/FadeIn";
 import PracticeDetailSidebar from "@/components/shared/PracticeDetailSidebar";
 import { ArrowDiagonalIcon } from "@/components/icons";
 import type { PracticeArea } from "@/dictionaries/types";
+import type { Locale } from "@/utils/i18n";
 
 interface PracticeAreaRowProps {
     area: PracticeArea;
+    lang: Locale;
     learnMoreText: string;
     onOpen: (area: PracticeArea) => void;
 }
 
-function PracticeAreaRow({ area, learnMoreText, onOpen }: PracticeAreaRowProps) {
+function PracticeAreaRow({
+    area,
+    lang,
+    learnMoreText,
+    onOpen,
+}: PracticeAreaRowProps) {
     return (
-        <button
-            type="button"
-            className="group relative block w-full cursor-pointer py-8 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
-            onClick={() => onOpen(area)}
-        >
-            <span
+        <div className="group relative py-8">
+            <div
                 aria-hidden="true"
-                className="absolute inset-y-0 left-0 block w-0 bg-[#C8A97E] transition-all duration-300 group-hover:w-1.5"
+                className="absolute inset-y-0 left-0 w-0 bg-[#C8A97E] transition-all duration-300 group-hover:w-1.5"
             />
-            <span className="block px-2 transition-all duration-300 group-hover:pl-8 group-hover:pr-4">
-                <span className="mb-4 block font-serif text-xl font-light tracking-tight text-gray-900 md:text-2xl lg:text-3xl">
-                    {area.name}
-                </span>
-                <span className="flex items-center justify-between border-t border-transparent pt-4 transition-all duration-300 group-hover:border-gray-200">
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400 transition-colors group-hover:text-[#C8A97E]">
-                        {learnMoreText}
-                    </span>
-                    <ArrowDiagonalIcon className="h-5 w-5 text-gray-300 transition-all group-hover:translate-x-1 group-hover:text-[#C8A97E]" />
-                </span>
-            </span>
-        </button>
+            <div className="px-2 transition-all duration-300 group-hover:pl-8 group-hover:pr-4">
+                <h4 className="mb-3 font-serif text-xl font-light tracking-tight text-gray-900 md:text-2xl lg:text-3xl">
+                    <Link
+                        href={`/${lang}/practice-area/${area.slug}`}
+                        className="transition-colors hover:text-gray-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-900"
+                    >
+                        {area.name}
+                    </Link>
+                </h4>
+                <p className="mb-5 line-clamp-2 max-w-3xl text-sm leading-relaxed text-gray-500 md:text-base">
+                    {area.description}
+                </p>
+                <div className="flex items-center justify-between border-t border-transparent pt-4 transition-all duration-300 group-hover:border-gray-200">
+                    <button
+                        type="button"
+                        onClick={() => onOpen(area)}
+                        className="inline-flex cursor-pointer items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-400 transition-colors hover:text-[#C8A97E] group-hover:text-[#C8A97E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+                    >
+                        <span>{learnMoreText}</span>
+                    </button>
+                    <Link
+                        href={`/${lang}/practice-area/${area.slug}`}
+                        aria-label={`${learnMoreText}: ${area.name}`}
+                        className="text-gray-300 transition-all hover:translate-x-1 hover:text-[#C8A97E] group-hover:translate-x-1 group-hover:text-[#C8A97E]"
+                    >
+                        <ArrowDiagonalIcon className="h-5 w-5" />
+                    </Link>
+                </div>
+            </div>
+        </div>
     );
 }
 
 interface PracticeAreaGroupProps {
     title: string;
     areas: PracticeArea[];
+    lang: Locale;
     learnMoreText: string;
     onOpen: (area: PracticeArea) => void;
     fadeDelay: number;
@@ -49,6 +72,7 @@ interface PracticeAreaGroupProps {
 function PracticeAreaGroup({
     title,
     areas,
+    lang,
     learnMoreText,
     onOpen,
     fadeDelay,
@@ -64,8 +88,9 @@ function PracticeAreaGroup({
                 <div className="divide-y divide-gray-200 border-t border-gray-900">
                     {areas.map((area) => (
                         <PracticeAreaRow
-                            key={area.name}
+                            key={area.slug}
                             area={area}
+                            lang={lang}
                             learnMoreText={learnMoreText}
                             onOpen={onOpen}
                         />
@@ -77,6 +102,7 @@ function PracticeAreaGroup({
 }
 
 interface PracticeAreaListProps {
+    lang: Locale;
     corporateTitle: string;
     corporateAreas: PracticeArea[];
     litigationTitle: string;
@@ -88,6 +114,7 @@ interface PracticeAreaListProps {
 }
 
 export default function PracticeAreaList({
+    lang,
     corporateTitle,
     corporateAreas,
     litigationTitle,
@@ -117,6 +144,7 @@ export default function PracticeAreaList({
                     <PracticeAreaGroup
                         title={corporateTitle}
                         areas={corporateAreas}
+                        lang={lang}
                         learnMoreText={learnMoreText}
                         onOpen={setSelectedArea}
                         fadeDelay={0.2}
@@ -125,6 +153,7 @@ export default function PracticeAreaList({
                     <PracticeAreaGroup
                         title={litigationTitle}
                         areas={litigationAreas}
+                        lang={lang}
                         learnMoreText={learnMoreText}
                         onOpen={setSelectedArea}
                         fadeDelay={0.3}

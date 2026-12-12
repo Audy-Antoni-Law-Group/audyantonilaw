@@ -1,7 +1,9 @@
 import { getDictionary } from "@/utils/get-dictionary";
-import { buildPageMetadata } from "@/utils/canonical";
+import { buildPageMetadata, getCanonicalUrl } from "@/utils/canonical";
 import { resolveLocale } from "@/utils/i18n";
 import { heroImages } from "@/utils/hero-images";
+import { buildBreadcrumbJsonLd } from "@/utils/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
 import Image from "next/image";
 import BatikFooter from "@/components/layout/BatikFooter";
 import PageHero from "@/components/hero/PageHero";
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         lang,
         pathname: "practice-area",
         title: dict.practices.title,
-        description: dict.practices.headerText,
+        description: dict.meta.practices,
     });
 }
 
@@ -28,8 +30,17 @@ export default async function PracticeArea({ params }: PageProps) {
     const lang = resolveLocale(rawLang);
     const dict = await getDictionary(lang);
 
+    const breadcrumbData = buildBreadcrumbJsonLd([
+        { name: dict.navigation.home, url: getCanonicalUrl(lang, "") },
+        {
+            name: dict.practices.title,
+            url: getCanonicalUrl(lang, "practice-area"),
+        },
+    ]);
+
     return (
         <div className="min-h-screen">
+            <JsonLd data={breadcrumbData} />
             <PageHero
                 backgroundImage={heroImages.practices}
                 title={dict.practices.title}
@@ -49,6 +60,7 @@ export default async function PracticeArea({ params }: PageProps) {
                 </div>
 
                 <PracticeAreaList
+                    lang={lang}
                     headerText={dict.practices.headerText}
                     corporateTitle={dict.practices.corporate.title}
                     corporateAreas={dict.practices.corporate.areas}

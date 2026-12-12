@@ -15,6 +15,7 @@ export type BusinessSectorItem = {
 };
 
 export type PracticeArea = {
+    slug: string;
     name: string;
     description: string;
 };
@@ -66,6 +67,9 @@ export type Dictionary = {
         learnMore: string;
         sidebarLabel: string;
         sidebarClose: string;
+        backLabel: string;
+        overviewLabel: string;
+        relatedTitle: string;
         sectors: {
             label: string;
             title: string;
@@ -117,5 +121,13 @@ export type Dictionary = {
         applyDescription: string;
         emailLabel: string;
         email: string;
+    };
+    meta: {
+        home: string;
+        about: string;
+        partners: string;
+        practices: string;
+        career: string;
+        contact: string;
     };
 };

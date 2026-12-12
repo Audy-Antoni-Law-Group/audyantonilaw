@@ -1,7 +1,9 @@
 import { getDictionary } from "@/utils/get-dictionary";
-import { buildPageMetadata } from "@/utils/canonical";
+import { buildPageMetadata, getCanonicalUrl } from "@/utils/canonical";
 import { resolveLocale } from "@/utils/i18n";
 import { heroImages } from "@/utils/hero-images";
+import { buildBreadcrumbJsonLd } from "@/utils/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
 import BatikFooter from "@/components/layout/BatikFooter";
 import PageHero from "@/components/hero/PageHero";
 import CareerContent from "@/components/career/CareerContent";
@@ -18,7 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         lang,
         pathname: "career",
         title: dict.career.title,
-        description: dict.career.description,
+        description: dict.meta.career,
     });
 }
 
@@ -27,8 +29,14 @@ export default async function Career({ params }: PageProps) {
     const lang = resolveLocale(rawLang);
     const dict = await getDictionary(lang);
 
+    const breadcrumbData = buildBreadcrumbJsonLd([
+        { name: dict.navigation.home, url: getCanonicalUrl(lang, "") },
+        { name: dict.career.title, url: getCanonicalUrl(lang, "career") },
+    ]);
+
     return (
         <div className="min-h-screen">
+            <JsonLd data={breadcrumbData} />
             <PageHero
                 backgroundImage={heroImages.career}
                 title={dict.career.title}

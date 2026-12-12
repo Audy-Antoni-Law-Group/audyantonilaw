@@ -1,7 +1,9 @@
 import { getDictionary } from "@/utils/get-dictionary";
-import { buildPageMetadata } from "@/utils/canonical";
+import { buildPageMetadata, getCanonicalUrl } from "@/utils/canonical";
 import { resolveLocale } from "@/utils/i18n";
 import { heroImages } from "@/utils/hero-images";
+import { buildBreadcrumbJsonLd } from "@/utils/structured-data";
+import { JsonLd } from "@/components/seo/JsonLd";
 import BatikFooter from "@/components/layout/BatikFooter";
 import PageHero from "@/components/hero/PageHero";
 import ContactForm from "@/components/forms/ContactForm";
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         lang,
         pathname: "contact-us",
         title: dict.contact.title,
-        description: dict.contact.subtitle,
+        description: dict.meta.contact,
     });
 }
 
@@ -28,8 +30,14 @@ export default async function Contact({ params }: PageProps) {
     const lang = resolveLocale(rawLang);
     const dict = await getDictionary(lang);
 
+    const breadcrumbData = buildBreadcrumbJsonLd([
+        { name: dict.navigation.home, url: getCanonicalUrl(lang, "") },
+        { name: dict.contact.title, url: getCanonicalUrl(lang, "contact-us") },
+    ]);
+
     return (
         <div className="min-h-screen">
+            <JsonLd data={breadcrumbData} />
             <PageHero
                 backgroundImage={heroImages.main}
                 title={dict.contact.title}

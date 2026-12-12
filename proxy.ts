@@ -21,7 +21,7 @@ export function proxy(request: NextRequest) {
 
 export const config = {
     matcher: [
-        // Bypass static localized pages (/en, /id), internal Next paths, API routes, and static files
-        "/((?!en(?:/|$)|id(?:/|$)|api|_next/static|_next/image|favicon.ico|.*\\..*).*)",
+        // Bypass static localized pages (/en, /id), internal Next paths, API routes, OG images, and static files
+        "/((?!en(?:/|$)|id(?:/|$)|api|_next/static|_next/image|opengraph-image|twitter-image|favicon.ico|.*\\..*).*)",
     ],
 };
