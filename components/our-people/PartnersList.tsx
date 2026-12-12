@@ -80,6 +80,8 @@ export default function PartnersList({ dict, lang }: PartnersListProps) {
                     src="/images/backgrounds/CONTENT-BG-2.webp"
                     alt=""
                     fill
+                    sizes="100vw"
+                    quality={60}
                     className="object-cover opacity-[0.08]"
                 />
             </div>

@@ -1,4 +1,4 @@
-import { FadeInHero } from "@/components/shared/FadeIn";
+import { FadeInHero } from "@/components/shared/FadeInHero";
 import type { Dictionary } from "@/dictionaries/types";
 
 interface ContactHeroInfoProps {
@@ -26,7 +26,7 @@ export default function ContactHeroInfo({ dict }: ContactHeroInfoProps) {
     return (
         <div className="mt-12 grid gap-8 sm:grid-cols-2 md:mt-16 lg:gap-12">
             <div className="space-y-8">
-                <FadeInHero delay={0.7} duration={0.8}>
+                <FadeInHero delay={0.18} duration={0.55}>
                     <div>
                         <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-white/50">
                             {dict.contact.emailLabel}
@@ -40,7 +40,7 @@ export default function ContactHeroInfo({ dict }: ContactHeroInfoProps) {
                     </div>
                 </FadeInHero>
 
-                <FadeInHero delay={0.8} duration={0.8}>
+                <FadeInHero delay={0.24} duration={0.55}>
                     <div>
                         <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-white/50">
                             {dict.contact.phoneLabel}
@@ -55,7 +55,7 @@ export default function ContactHeroInfo({ dict }: ContactHeroInfoProps) {
                 </FadeInHero>
             </div>
 
-            <FadeInHero delay={0.9} duration={0.8}>
+            <FadeInHero delay={0.3} duration={0.55}>
                 <div>
                     <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-white/50">
                         {dict.contact.addressLabel}

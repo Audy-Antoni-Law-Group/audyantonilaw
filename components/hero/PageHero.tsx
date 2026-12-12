@@ -1,9 +1,9 @@
-import Image from "next/image";
-import { FadeInHero } from "@/components/shared/FadeIn";
-import { ReactNode } from "react";
+import Image, { type StaticImageData } from "next/image";
+import { FadeInHero } from "@/components/shared/FadeInHero";
+import type { ReactNode } from "react";
 
 interface PageHeroProps {
-    backgroundImage: string;
+    backgroundImage: StaticImageData;
     title: string;
     subtitle: string;
     variant?: "default" | "home";
@@ -27,10 +27,12 @@ export default function PageHero({
             <div className="absolute inset-0 -z-10 bg-black">
                 <Image
                     src={backgroundImage}
-                    alt="Batik Background"
+                    alt=""
                     fill
+                    sizes="100vw"
+                    placeholder="blur"
+                    preload
                     className="object-cover opacity-50"
-                    priority
                 />
                 <div
                     className={`absolute inset-0 ${
@@ -49,7 +51,7 @@ export default function PageHero({
                         }`}
                     >
                         {/* Top line */}
-                        <FadeInHero delay={0.2} direction="left" distance={50}>
+                        <FadeInHero delay={0} direction="left">
                             <div
                                 className={`mb-8 h-px bg-white/40 ${
                                     isHome
@@ -60,7 +62,7 @@ export default function PageHero({
                         </FadeInHero>
 
                         {/* Main heading */}
-                        <FadeInHero delay={0.3} duration={0.8}>
+                        <FadeInHero delay={0.05} duration={0.55}>
                             <h1
                                 className={`font-serif font-light leading-[1.1] tracking-tight text-white ${
                                     isHome
@@ -73,7 +75,7 @@ export default function PageHero({
                         </FadeInHero>
 
                         {/* Subtitle */}
-                        <FadeInHero delay={0.5} duration={0.8}>
+                        <FadeInHero delay={0.12} duration={0.55}>
                             <p
                                 className={`font-serif font-light italic leading-relaxed text-white/90 ${
                                     isHome

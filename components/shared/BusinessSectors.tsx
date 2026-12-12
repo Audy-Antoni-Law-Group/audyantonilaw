@@ -1,34 +1,35 @@
 import Image from "next/image";
 import FadeIn from "@/components/shared/FadeIn";
-import { getSectorKey, getBusinessSectorImage } from "@/utils/business-sectors";
+import { getBusinessSectorImage } from "@/utils/business-sectors";
+import type { BusinessSectorItem } from "@/dictionaries/types";
 
 interface BusinessSectorsProps {
     label: string;
     title: string;
     description: string;
-    sectors: string[];
+    sectors: BusinessSectorItem[];
 }
 
 interface SectorRowProps {
-    sectorName: string;
+    sector: BusinessSectorItem;
 }
 
-function SectorRow({ sectorName }: SectorRowProps) {
-    const sectorKey = getSectorKey(sectorName);
-    const imageSrc = getBusinessSectorImage(sectorKey);
+function SectorRow({ sector }: SectorRowProps) {
+    const imageSrc = getBusinessSectorImage(sector.key);
 
     return (
         <div className="group flex items-center gap-5 rounded-sm py-6 transition-all duration-500 hover:-mx-6 hover:bg-white/[0.02] hover:px-6">
             <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-white/20 transition-all duration-300 group-hover:ring-[#C8A97E]">
                 <Image
                     src={imageSrc}
-                    alt={sectorName}
+                    alt=""
                     fill
+                    sizes="40px"
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
             </div>
             <h4 className="flex-1 font-serif text-lg tracking-wide text-neutral-300 transition-colors group-hover:text-white">
-                {sectorName}
+                {sector.name}
             </h4>
         </div>
     );
@@ -36,11 +37,11 @@ function SectorRow({ sectorName }: SectorRowProps) {
 
 // Splits sectors into two balanced columns for desktop layout.
 // Half-and-half split preserves visual symmetry regardless of total count.
-function SectorColumn({ sectors }: { sectors: string[] }) {
+function SectorColumn({ sectors }: { sectors: BusinessSectorItem[] }) {
     return (
         <div className="divide-y divide-white/10">
-            {sectors.map((name) => (
-                <SectorRow key={name} sectorName={name} />
+            {sectors.map((sector) => (
+                <SectorRow key={sector.key} sector={sector} />
             ))}
         </div>
     );
@@ -88,7 +89,7 @@ export default function BusinessSectors({
                     </div>
                 </FadeIn>
 
-                <FadeIn delay={0.2} direction="up" distance={40}>
+                <FadeIn delay={0.15} direction="up" distance={30}>
                     <div className="grid gap-x-12 md:grid-cols-2 lg:gap-x-24">
                         <div className="border-b border-t border-white/10 md:border-none">
                             <SectorColumn sectors={leftSectors} />

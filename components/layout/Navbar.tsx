@@ -1,20 +1,24 @@
 "use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import Sidebar from "@/components/layout/Sidebar";
 import type { Dictionary } from "@/dictionaries/types";
+import type { Locale } from "@/utils/i18n";
 
 type NavbarProps = {
-    lang: "en" | "id";
-    dict: Dictionary;
+    lang: Locale;
+    navigation: Dictionary["navigation"];
 };
 
-export default function Navbar({ lang, dict }: NavbarProps) {
+export default function Navbar({ lang, navigation }: NavbarProps) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const pathname = usePathname();
+
+    const handleClose = useCallback(() => setIsMenuOpen(false), []);
 
     // Check if current page contains banner or hero
     const isPartnerDetailPage =
@@ -22,33 +26,19 @@ export default function Navbar({ lang, dict }: NavbarProps) {
         pathname?.split("/").length > 3 &&
         pathname?.split("/")[3] !== "";
 
-    // Detect scroll position to change navbar colors
+    // Detect scroll position to change navbar colors and re-sync on route changes
     useEffect(() => {
         const handleScroll = () => {
-            // Shorter threshold for partner detail
             const heroHeightMultiplier = isPartnerDetailPage ? 0.4 : 0.85;
             const heroHeight = window.innerHeight * heroHeightMultiplier;
             setIsScrolled(window.scrollY > heroHeight);
         };
 
-        // Check initial scroll position
         handleScroll();
 
         window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
-    }, [isPartnerDetailPage]);
-
-    // Prevent scrolling when menu is open
-    useEffect(() => {
-        if (isMenuOpen) {
-            document.body.style.overflow = "hidden";
-        } else {
-            document.body.style.overflow = "";
-        }
-        return () => {
-            document.body.style.overflow = "";
-        };
-    }, [isMenuOpen]);
+    }, [isPartnerDetailPage, pathname]);
 
     const textColorClass = isScrolled ? "text-gray-900" : "text-white";
     const burgerColorClass = isScrolled ? "bg-gray-900" : "bg-white";
@@ -69,12 +59,11 @@ export default function Navbar({ lang, dict }: NavbarProps) {
                     >
                         {/* Logo */}
                         <Image
-                            src="/images/logo.png"
+                            src="/images/logo.webp"
                             alt="Audy & Antoni"
-                            width={168}
-                            height={168}
+                            width={64}
+                            height={64}
                             className="h-12 w-auto md:h-14"
-                            priority
                         />
 
                         {/* Firm name and subtitle */}
@@ -96,15 +85,16 @@ export default function Navbar({ lang, dict }: NavbarProps) {
                         Hidden visually when the sidebar is open to avoid two focusable
                         triggers competing; the sidebar's own close button takes over. */}
                     <button
+                        type="button"
                         className={`group relative z-50 flex h-10 w-10 flex-col items-end justify-center gap-1.5 p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
                             isScrolled
                                 ? "focus-visible:outline-gray-900"
                                 : "focus-visible:outline-white"
                         } ${isMenuOpen ? "pointer-events-none opacity-0" : "opacity-100"} transition-opacity duration-200`}
                         onClick={() => setIsMenuOpen(true)}
-                        aria-label="Open menu"
+                        aria-label={lang === "id" ? "Buka menu" : "Open menu"}
                         aria-expanded={isMenuOpen}
-                        aria-controls="site-sidebar"
+                        aria-controls={isMenuOpen ? "site-sidebar" : undefined}
                         tabIndex={isMenuOpen ? -1 : 0}
                     >
                         <span
@@ -121,9 +111,9 @@ export default function Navbar({ lang, dict }: NavbarProps) {
             </nav>
             <Sidebar
                 isOpen={isMenuOpen}
-                onClose={() => setIsMenuOpen(false)}
+                onClose={handleClose}
                 lang={lang}
-                dict={dict}
+                navigation={navigation}
             />
         </>
     );

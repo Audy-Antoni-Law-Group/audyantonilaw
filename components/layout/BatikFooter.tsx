@@ -1,14 +1,16 @@
 import Image from "next/image";
 import Footer from "@/components/layout/Footer";
+import { heroImages } from "@/utils/hero-images";
 
 export default function BatikFooter() {
     return (
         <footer>
             <div className="relative h-2 w-full overflow-hidden">
                 <Image
-                    src="/images/backgrounds/batik-main-bg.webp"
+                    src={heroImages.main}
                     alt=""
                     fill
+                    sizes="100vw"
                     className="object-cover"
                     aria-hidden="true"
                 />

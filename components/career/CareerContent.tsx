@@ -14,6 +14,8 @@ export default function CareerContent({ dict }: CareerContentProps) {
                     src="/images/backgrounds/CONTENT-BG-4.webp"
                     alt=""
                     fill
+                    sizes="100vw"
+                    quality={60}
                     className="object-cover opacity-[0.05]"
                 />
             </div>

@@ -1,4 +1,4 @@
-import { FadeInHero } from "@/components/shared/FadeIn";
+import { FadeInHero } from "@/components/shared/FadeInHero";
 import {
     EmailIcon,
     LanguageIcon,
@@ -42,7 +42,7 @@ export default function PartnerInfoCards({
     return (
         <div className="space-y-4">
             {partner.email && (
-                <FadeInHero delay={0.65}>
+                <FadeInHero delay={0.12}>
                     <InfoCard
                         icon={<EmailIcon />}
                         label="Email"
@@ -59,7 +59,7 @@ export default function PartnerInfoCards({
             )}
 
             {partner.languages && (
-                <FadeInHero delay={0.7}>
+                <FadeInHero delay={0.18}>
                     <InfoCard
                         icon={<LanguageIcon />}
                         label={dict.partners.languagesLabel}
@@ -72,7 +72,7 @@ export default function PartnerInfoCards({
             )}
 
             {partner.membership && (
-                <FadeInHero delay={0.8}>
+                <FadeInHero delay={0.24}>
                     <InfoCard
                         icon={<MembershipIcon />}
                         label={dict.partners.membershipLabel}
@@ -92,7 +92,7 @@ export default function PartnerInfoCards({
             )}
 
             {partner.education && (
-                <FadeInHero delay={0.9}>
+                <FadeInHero delay={0.3}>
                     <InfoCard
                         icon={<EducationIcon />}
                         label={dict.partners.educationLabel}

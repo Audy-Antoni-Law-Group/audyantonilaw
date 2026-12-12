@@ -1,52 +1,65 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import enDict from "@/dictionaries/en.json";
+import idDict from "@/dictionaries/id.json";
+import { LOCALES } from "@/utils/i18n";
+import { getCanonicalUrl } from "@/utils/canonical";
 
-const BASE_URL = "https://www.audyantonilaw.com";
+const STATIC_ROUTES = [
+    "",
+    "/about-the-firm",
+    "/our-people",
+    "/practice-area",
+    "/career",
+    "/contact-us",
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const languages = ["en", "id"];
+    const lastModified = new Date();
+    const partnerIds = Array.from(
+        new Set([
+            ...enDict.partners.list.map((partner) => partner.id),
+            ...idDict.partners.list.map((partner) => partner.id),
+        ]),
+    );
 
-    const routes = [
-        "",
-        "/about-the-firm",
-        "/our-people",
-        "/practice-area",
-        "/career",
-        "/contact-us",
-    ];
+    const entries: MetadataRoute.Sitemap = [];
 
-    const partnerIds = ["audy-rahmat", "andelton-antoni"];
-
-    const sitemap: MetadataRoute.Sitemap = [];
-
-    // Add main routes for each language
-    for (const lang of languages) {
-        for (const route of routes) {
-            sitemap.push({
-                url: `${BASE_URL}/${lang}${route}`,
-                lastModified: new Date(),
+    for (const lang of LOCALES) {
+        for (const route of STATIC_ROUTES) {
+            const enUrl = getCanonicalUrl("en", route);
+            entries.push({
+                url: getCanonicalUrl(lang, route),
+                lastModified,
                 changeFrequency: route === "" ? "weekly" : "monthly",
                 priority: route === "" ? 1.0 : 0.8,
+                alternates: {
+                    languages: {
+                        en: enUrl,
+                        id: getCanonicalUrl("id", route),
+                        "x-default": enUrl,
+                    },
+                },
             });
         }
 
-        // Add individual partner pages
         for (const partnerId of partnerIds) {
-            sitemap.push({
-                url: `${BASE_URL}/${lang}/our-people/${partnerId}`,
-                lastModified: new Date(),
+            const partnerPath = `our-people/${partnerId}`;
+            const enUrl = getCanonicalUrl("en", partnerPath);
+            entries.push({
+                url: getCanonicalUrl(lang, partnerPath),
+                lastModified,
                 changeFrequency: "monthly",
                 priority: 0.7,
+                alternates: {
+                    languages: {
+                        en: enUrl,
+                        id: getCanonicalUrl("id", partnerPath),
+                        "x-default": enUrl,
+                    },
+                },
             });
         }
     }
 
-    // Add root redirect
-    sitemap.push({
-        url: BASE_URL,
-        lastModified: new Date(),
-        changeFrequency: "weekly",
-        priority: 1.0,
-    });
-
-    return sitemap;
+    return entries;
 }

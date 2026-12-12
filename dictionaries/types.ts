@@ -9,6 +9,11 @@ export type Partner = {
     languages?: string[];
 };
 
+export type BusinessSectorItem = {
+    key: string;
+    name: string;
+};
+
 export type PracticeArea = {
     name: string;
     description: string;
@@ -65,7 +70,7 @@ export type Dictionary = {
             label: string;
             title: string;
             description: string;
-            list: string[];
+            list: BusinessSectorItem[];
         };
         litigation: {
             title: string;

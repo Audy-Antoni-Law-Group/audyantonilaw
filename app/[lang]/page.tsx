@@ -1,7 +1,9 @@
 import { getDictionary } from "@/utils/get-dictionary";
-import { getCanonicalUrl } from "@/utils/canonical";
+import { getPageAlternates } from "@/utils/canonical";
+import { resolveLocale } from "@/utils/i18n";
+import { heroImages } from "@/utils/hero-images";
 import Link from "next/link";
-import { FadeInHero } from "@/components/shared/FadeIn";
+import { FadeInHero } from "@/components/shared/FadeInHero";
 import { ArrowRightIcon } from "@/components/icons";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/hero/PageHero";
@@ -9,14 +11,11 @@ import type { Metadata } from "next";
 
 type PageProps = { params: Promise<{ lang: string }> };
 
-function resolveLocale(raw: string): "en" | "id" {
-    return raw === "id" ? "id" : "en";
-}
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { lang: rawLang } = await params;
+    const lang = resolveLocale(rawLang);
     return {
-        alternates: { canonical: getCanonicalUrl(resolveLocale(rawLang), "") },
+        alternates: getPageAlternates(lang, ""),
     };
 }
 
@@ -27,17 +26,17 @@ export default async function Home({ params }: PageProps) {
 
     return (
         <PageHero
-            backgroundImage="/images/backgrounds/batik-main-bg.webp"
+            backgroundImage={heroImages.main}
             title={dict.home.title}
             subtitle={dict.home.description}
             variant="home"
             footer={
-                <FadeInHero delay={0.9}>
+                <FadeInHero delay={0.25}>
                     <Footer variant="transparent" />
                 </FadeInHero>
             }
         >
-            <FadeInHero delay={0.7} duration={0.8}>
+            <FadeInHero delay={0.18}>
                 <div className="mt-8 flex flex-row flex-wrap gap-3 sm:gap-4 md:mt-14">
                     <Link
                         className="inline-flex h-11 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-gray-900 transition-transform hover:scale-105 active:scale-95 sm:h-14 sm:px-10 sm:text-base"

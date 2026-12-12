@@ -1,5 +1,6 @@
 import Image from "next/image";
 import FadeIn from "@/components/shared/FadeIn";
+import { heroImages } from "@/utils/hero-images";
 import type { Dictionary } from "@/dictionaries/types";
 
 interface AboutContentProps {
@@ -45,6 +46,8 @@ export default function AboutContent({ dict }: AboutContentProps) {
                     src="/images/backgrounds/CONTENT-BG.webp"
                     alt=""
                     fill
+                    sizes="100vw"
+                    quality={60}
                     className="object-cover opacity-[0.03]"
                 />
             </div>
@@ -105,9 +108,11 @@ export default function AboutContent({ dict }: AboutContentProps) {
                         <div className="relative">
                             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl shadow-2xl lg:aspect-[4/5]">
                                 <Image
-                                    src="/images/backgrounds/batik-team-bg.webp"
-                                    alt="Batik Pattern"
+                                    src={heroImages.team}
+                                    alt=""
                                     fill
+                                    sizes="(max-width: 1024px) 100vw, 42vw"
+                                    placeholder="blur"
                                     className="object-cover"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />

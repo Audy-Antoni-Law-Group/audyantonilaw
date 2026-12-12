@@ -7,7 +7,7 @@ type CtaProps = {
     dict: Dictionary;
 };
 
-export default async function Cta({ lang, dict }: CtaProps) {
+export default function Cta({ lang, dict }: CtaProps) {
     return (
         <section className="relative overflow-hidden bg-[#0A0A0A]">
             {/* Background pattern */}

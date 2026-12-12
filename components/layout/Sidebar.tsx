@@ -4,24 +4,31 @@ import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import type { Dictionary } from "@/dictionaries/types";
+import type { Locale } from "@/utils/i18n";
 import Footer from "@/components/layout/Footer";
 
 type SidebarProps = {
     isOpen: boolean;
     onClose: () => void;
-    lang: "en" | "id";
-    dict: Dictionary;
+    lang: Locale;
+    navigation: Dictionary["navigation"];
 };
 
-export default function Sidebar({ isOpen, onClose, lang, dict }: SidebarProps) {
+export default function Sidebar({
+    isOpen,
+    onClose,
+    lang,
+    navigation,
+}: SidebarProps) {
     const pathname = usePathname();
 
     // Esc to close
     useEffect(() => {
+        if (!isOpen) return;
         const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape" && isOpen) {
+            if (event.key === "Escape") {
                 onClose();
             }
         };
@@ -43,7 +50,7 @@ export default function Sidebar({ isOpen, onClose, lang, dict }: SidebarProps) {
     }, [isOpen]);
 
     // Helper to switch lang while keeping path
-    const switchLang = (targetLang: "en" | "id") => {
+    const switchLang = (targetLang: Locale) => {
         if (!pathname) return `/${targetLang}`;
         const segments = pathname.split("/");
         segments[1] = targetLang;
@@ -51,11 +58,11 @@ export default function Sidebar({ isOpen, onClose, lang, dict }: SidebarProps) {
     };
 
     const navItems = [
-        { label: dict.navigation.about, href: `/${lang}/about-the-firm` },
-        { label: dict.navigation.partners, href: `/${lang}/our-people` },
-        { label: dict.navigation.practices, href: `/${lang}/practice-area` },
-        { label: dict.navigation.career, href: `/${lang}/career` },
-        { label: dict.navigation.contact, href: `/${lang}/contact-us` },
+        { label: navigation.about, href: `/${lang}/about-the-firm` },
+        { label: navigation.partners, href: `/${lang}/our-people` },
+        { label: navigation.practices, href: `/${lang}/practice-area` },
+        { label: navigation.career, href: `/${lang}/career` },
+        { label: navigation.contact, href: `/${lang}/contact-us` },
     ];
 
     const isActive = (href: string) => {
@@ -70,18 +77,21 @@ export default function Sidebar({ isOpen, onClose, lang, dict }: SidebarProps) {
             {isOpen && (
                 <div className="fixed inset-0 z-[60]">
                     {/* Blur overlay for the rest of the page */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        transition={{ duration: 0.3 }}
+                        transition={{ duration: 0.25 }}
                         className="absolute inset-0 bg-black/10 backdrop-blur-sm"
                         onClick={onClose}
                     />
 
                     {/* Sidebar */}
-                    <motion.aside
+                    <m.aside
                         id="site-sidebar"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={lang === "id" ? "Navigasi situs" : "Site navigation"}
                         initial={{ x: "100%" }}
                         animate={{ x: 0 }}
                         exit={{ x: "100%" }}
@@ -97,8 +107,9 @@ export default function Sidebar({ isOpen, onClose, lang, dict }: SidebarProps) {
                                 src="/images/patterns/sidebar.webp"
                                 alt=""
                                 fill
+                                sizes="(max-width: 420px) 100vw, 420px"
+                                quality={60}
                                 className="object-cover opacity-40"
-                                priority
                             />
                         </div>
 
@@ -107,10 +118,11 @@ export default function Sidebar({ isOpen, onClose, lang, dict }: SidebarProps) {
                             {/* Header with Close button */}
                             <div className="flex items-center justify-end px-8 pt-8 md:px-12 md:pt-10">
                                 <button
+                                    type="button"
                                     onClick={onClose}
                                     className="group flex items-center gap-2 text-sm font-medium uppercase tracking-[0.2em] text-gray-500 transition-colors hover:text-gray-900"
                                 >
-                                    <span>{dict.navigation.closeMenu}</span>
+                                    <span>{navigation.closeMenu}</span>
                                 </button>
                             </div>
 
@@ -148,7 +160,7 @@ export default function Sidebar({ isOpen, onClose, lang, dict }: SidebarProps) {
                                 {/* Language Switcher */}
                                 <div className="mb-8">
                                     <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-gray-400">
-                                        {dict.navigation.language}
+                                        {navigation.language}
                                     </p>
                                     <div className="flex gap-6">
                                         <Link
@@ -183,7 +195,7 @@ export default function Sidebar({ isOpen, onClose, lang, dict }: SidebarProps) {
                                 />
                             </div>
                         </div>
-                    </motion.aside>
+                    </m.aside>
                 </div>
             )}
         </AnimatePresence>

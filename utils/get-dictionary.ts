@@ -1,5 +1,6 @@
 import "server-only";
 import type { Dictionary } from "@/dictionaries/types";
+import type { Locale } from "@/utils/i18n";
 import { getEnvData } from "@/utils/env-data";
 
 const dictionaries = {
@@ -42,9 +43,7 @@ function injectEnvData(dict: Dictionary): Dictionary {
     };
 }
 
-export const getDictionary = async (
-    locale: "en" | "id",
-): Promise<Dictionary> => {
+export const getDictionary = async (locale: Locale): Promise<Dictionary> => {
     const dict = await (dictionaries[locale]?.() ?? dictionaries.en());
     return injectEnvData(dict);
 };

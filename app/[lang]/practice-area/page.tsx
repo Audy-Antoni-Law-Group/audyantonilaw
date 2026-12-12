@@ -1,5 +1,7 @@
 import { getDictionary } from "@/utils/get-dictionary";
-import { getCanonicalUrl } from "@/utils/canonical";
+import { buildPageMetadata } from "@/utils/canonical";
+import { resolveLocale } from "@/utils/i18n";
+import { heroImages } from "@/utils/hero-images";
 import Image from "next/image";
 import BatikFooter from "@/components/layout/BatikFooter";
 import PageHero from "@/components/hero/PageHero";
@@ -9,15 +11,16 @@ import type { Metadata } from "next";
 
 type PageProps = { params: Promise<{ lang: string }> };
 
-function resolveLocale(raw: string): "en" | "id" {
-    return raw === "id" ? "id" : "en";
-}
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { lang: rawLang } = await params;
-    return {
-        alternates: { canonical: getCanonicalUrl(resolveLocale(rawLang), "practice-area") },
-    };
+    const lang = resolveLocale(rawLang);
+    const dict = await getDictionary(lang);
+    return buildPageMetadata({
+        lang,
+        pathname: "practice-area",
+        title: dict.practices.title,
+        description: dict.practices.headerText,
+    });
 }
 
 export default async function PracticeArea({ params }: PageProps) {
@@ -28,7 +31,7 @@ export default async function PracticeArea({ params }: PageProps) {
     return (
         <div className="min-h-screen">
             <PageHero
-                backgroundImage="/images/backgrounds/batik-practices-bg.webp"
+                backgroundImage={heroImages.practices}
                 title={dict.practices.title}
                 subtitle={dict.practices.subtitle}
             />
@@ -39,6 +42,8 @@ export default async function PracticeArea({ params }: PageProps) {
                         src="/images/backgrounds/CONTENT-BG-3.webp"
                         alt=""
                         fill
+                        sizes="100vw"
+                        quality={60}
                         className="object-cover opacity-[0.07]"
                     />
                 </div>

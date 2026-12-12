@@ -1,5 +1,7 @@
 import { getDictionary } from "@/utils/get-dictionary";
-import { getCanonicalUrl } from "@/utils/canonical";
+import { buildPageMetadata } from "@/utils/canonical";
+import { resolveLocale } from "@/utils/i18n";
+import { heroImages } from "@/utils/hero-images";
 import BatikFooter from "@/components/layout/BatikFooter";
 import PageHero from "@/components/hero/PageHero";
 import PartnersList from "@/components/our-people/PartnersList";
@@ -8,15 +10,16 @@ import type { Metadata } from "next";
 
 type PageProps = { params: Promise<{ lang: string }> };
 
-function resolveLocale(raw: string): "en" | "id" {
-    return raw === "id" ? "id" : "en";
-}
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { lang: rawLang } = await params;
-    return {
-        alternates: { canonical: getCanonicalUrl(resolveLocale(rawLang), "our-people") },
-    };
+    const lang = resolveLocale(rawLang);
+    const dict = await getDictionary(lang);
+    return buildPageMetadata({
+        lang,
+        pathname: "our-people",
+        title: dict.partners.title,
+        description: dict.partners.subtitle,
+    });
 }
 
 export default async function Partners({ params }: PageProps) {
@@ -27,7 +30,7 @@ export default async function Partners({ params }: PageProps) {
     return (
         <div className="min-h-screen">
             <PageHero
-                backgroundImage="/images/backgrounds/batik-team-bg.webp"
+                backgroundImage={heroImages.team}
                 title={dict.partners.title}
                 subtitle={dict.partners.subtitle}
             />

@@ -1,5 +1,8 @@
 import { getDictionary } from "@/utils/get-dictionary";
-import { getCanonicalUrl } from "@/utils/canonical";
+import { buildPageMetadata, getPageAlternates } from "@/utils/canonical";
+import { resolveLocale } from "@/utils/i18n";
+import enDict from "@/dictionaries/en.json";
+import idDict from "@/dictionaries/id.json";
 import { notFound } from "next/navigation";
 import BatikFooter from "@/components/layout/BatikFooter";
 import PartnerBanner from "@/components/hero/PartnerBanner";
@@ -8,17 +11,32 @@ import type { Metadata } from "next";
 
 type PageProps = { params: Promise<{ lang: string; slug: string }> };
 
-function resolveLocale(raw: string): "en" | "id" {
-    return raw === "id" ? "id" : "en";
+export function generateStaticParams() {
+    const slugs = new Set([
+        ...enDict.partners.list.map((partner) => partner.id),
+        ...idDict.partners.list.map((partner) => partner.id),
+    ]);
+    return Array.from(slugs, (slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { lang: rawLang, slug } = await params;
-    return {
-        alternates: {
-            canonical: getCanonicalUrl(resolveLocale(rawLang), `our-people/${slug}`),
-        },
-    };
+    const lang = resolveLocale(rawLang);
+    const dict = await getDictionary(lang);
+    const partner = dict.partners.list.find((p) => p.id === slug);
+
+    if (!partner) {
+        return {
+            alternates: getPageAlternates(lang, `our-people/${slug}`),
+        };
+    }
+
+    return buildPageMetadata({
+        lang,
+        pathname: `our-people/${slug}`,
+        title: `${partner.name} — ${partner.title}`,
+        description: partner.bio[0],
+    });
 }
 
 export default async function PartnerDetail({ params }: PageProps) {

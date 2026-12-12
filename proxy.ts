@@ -1,32 +1,27 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-
-const locales = ["en", "id"];
-const defaultLocale = "en";
+import { LOCALES, DEFAULT_LOCALE } from "@/utils/i18n";
 
 export function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;
 
-    // Check if there is any supported locale in the pathname
-    // revent infinite redirect loops (e.g. /en redirecting to /en/en)
-    const pathnameHasLocale = locales.some(
+    // Guard against redirect loops if the matcher is ever broadened
+    const pathnameHasLocale = LOCALES.some(
         (locale) =>
             pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
     );
 
     if (pathnameHasLocale) return;
 
-    // Redirect if there is no locale
-    const locale = defaultLocale;
-
-    request.nextUrl.pathname = `/${locale}${pathname}`;
+    request.nextUrl.pathname =
+        pathname === "/" ? `/${DEFAULT_LOCALE}` : `/${DEFAULT_LOCALE}${pathname}`;
 
     return NextResponse.redirect(request.nextUrl);
 }
 
 export const config = {
     matcher: [
-        // Skip all internal paths (_next)
-        "/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)",
+        // Bypass static localized pages (/en, /id), internal Next paths, API routes, and static files
+        "/((?!en(?:/|$)|id(?:/|$)|api|_next/static|_next/image|favicon.ico|.*\\..*).*)",
     ],
 };

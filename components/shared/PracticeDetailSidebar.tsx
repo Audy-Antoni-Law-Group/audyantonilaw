@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import type { PracticeArea } from "@/dictionaries/types";
+
+const emptySubscribe = () => () => {};
 
 type PracticeDetailSidebarProps = {
     isOpen: boolean;
@@ -23,10 +25,17 @@ export default function PracticeDetailSidebar({
     sidebarLabel,
     closeLabel,
 }: PracticeDetailSidebarProps) {
+    const isClient = useSyncExternalStore(
+        emptySubscribe,
+        () => true,
+        () => false,
+    );
+
     // ESC key support — allows keyboard navigation without reaching for the close button
     useEffect(() => {
+        if (!isOpen) return;
         const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape" && isOpen) onClose();
+            if (event.key === "Escape") onClose();
         };
         document.addEventListener("keydown", handleKeyDown);
         return () => document.removeEventListener("keydown", handleKeyDown);
@@ -35,32 +44,37 @@ export default function PracticeDetailSidebar({
     // Scroll lock prevents the underlying page from scrolling while the drawer is open
     useEffect(() => {
         document.body.style.overflow = isOpen ? "hidden" : "";
-        return () => { document.body.style.overflow = ""; };
+        return () => {
+            document.body.style.overflow = "";
+        };
     }, [isOpen]);
 
     const isSingleArea = areas.length === 1;
     const singleArea = isSingleArea ? areas[0] : null;
 
-    if (typeof window === "undefined") return null;
+    if (!isClient) return null;
 
     return createPortal(
         <AnimatePresence>
             {isOpen && (
                 <div className="fixed inset-0 z-[70]">
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        transition={{ duration: 0.3 }}
+                        transition={{ duration: 0.25 }}
                         className="absolute inset-0 bg-black/40 backdrop-blur-sm"
                         onClick={onClose}
                     />
 
-                    <motion.aside
+                    <m.aside
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={title}
                         initial={{ x: "100%" }}
                         animate={{ x: 0 }}
                         exit={{ x: "100%" }}
-                        transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+                        transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
                         className="absolute right-0 top-0 h-full w-full max-w-3xl overflow-hidden bg-white shadow-2xl"
                     >
                         <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.05]">
@@ -68,6 +82,8 @@ export default function PracticeDetailSidebar({
                                 src="/images/backgrounds/CONTENT-BG-4.webp"
                                 alt=""
                                 fill
+                                sizes="(max-width: 768px) 100vw, 768px"
+                                quality={60}
                                 className="object-cover"
                             />
                         </div>
@@ -84,6 +100,7 @@ export default function PracticeDetailSidebar({
                                     <div className="mt-10 h-px w-32 bg-gray-900" />
                                 </div>
                                 <button
+                                    type="button"
                                     onClick={onClose}
                                     className="group relative mt-1 text-sm font-medium uppercase tracking-widest text-gray-400 transition-colors hover:text-gray-900"
                                 >
@@ -102,7 +119,7 @@ export default function PracticeDetailSidebar({
                                 ) : (
                                     <div className="space-y-10">
                                         {areas.map((area, index) => (
-                                            <div key={index}>
+                                            <div key={area.name}>
                                                 <div className="mb-3 flex items-center gap-3">
                                                     <span className="text-xs font-bold text-gray-300">
                                                         {String(index + 1).padStart(2, "0")}
@@ -124,7 +141,7 @@ export default function PracticeDetailSidebar({
                                 )}
                             </div>
                         </div>
-                    </motion.aside>
+                    </m.aside>
                 </div>
             )}
         </AnimatePresence>,

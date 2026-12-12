@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FadeInHero } from "@/components/shared/FadeIn";
+import { FadeInHero } from "@/components/shared/FadeInHero";
 import PartnerImage from "@/components/shared/PartnerImage";
 import PartnerInfoCards from "@/components/shared/PartnerInfoCards";
 import type { Partner, Dictionary } from "@/dictionaries/types";
@@ -26,12 +26,14 @@ export default function PartnerDetailContent({
                     src="/images/backgrounds/CONTENT-BG-2.webp"
                     alt=""
                     fill
+                    sizes="100vw"
+                    quality={60}
                     className="object-cover opacity-[0.08]"
                 />
             </div>
 
             <div className="container relative z-10 mx-auto max-w-7xl px-6 pt-10 md:px-12 md:pt-14">
-                <FadeInHero delay={0.5} direction="left" distance={20}>
+                <FadeInHero delay={0.1} direction="left">
                     <Link
                         href={`/${lang}/our-people`}
                         className="inline-flex items-center text-sm font-bold uppercase tracking-widest text-gray-400 transition-colors hover:text-gray-900"
@@ -46,7 +48,7 @@ export default function PartnerDetailContent({
                     {/* Image + info cards column — sticky on desktop */}
                     <div className="lg:col-span-4">
                         <div className="lg:sticky lg:top-28">
-                            <FadeInHero delay={0.6} direction="left" distance={40}>
+                            <FadeInHero delay={0.12} direction="left">
                                 <div className="relative aspect-[3/4] w-full overflow-hidden bg-gray-100 shadow-lg">
                                     <PartnerImage
                                         partnerId={partner.id}
@@ -65,7 +67,7 @@ export default function PartnerDetailContent({
 
                     {/* Bio + mobile info cards column */}
                     <div className="relative lg:col-span-8">
-                        <FadeInHero delay={0.6}>
+                        <FadeInHero delay={0.15}>
                             <div className="mb-12 space-y-6">
                                 {partner.bio.map((paragraph, index) => (
                                     <p

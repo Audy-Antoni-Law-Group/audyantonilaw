@@ -9,13 +9,9 @@
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
-    --font-sans: var(--font-lora);
-    --font-serif: var(--font-lora);
-    --font-mono: var(--font-lora);
-}
-
-* {
-    font-family: var(--font-lora), serif;
+    --font-sans: var(--font-lora), serif;
+    --font-serif: var(--font-lora), serif;
+    --font-mono: var(--font-lora), serif;
 }
 
 body {
@@ -24,33 +20,97 @@ body {
     font-family: var(--font-lora), serif;
 }
 
-/* Smooth scrolling with momentum easing so the page decelerates naturally at
-   boundaries instead of snapping to a hard stop. Respects the user's OS-level
-   reduced-motion preference by falling back to instant scroll. */
-html {
-    scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
+@keyframes hero-fade-up {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
     }
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-span,
-a,
-button,
-input,
-textarea,
-select,
-label,
-div {
-    font-family: var(--font-lora), serif;
+@keyframes hero-fade-down {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -18px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes hero-fade-left {
+    from {
+        opacity: 0;
+        transform: translate3d(24px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes hero-fade-right {
+    from {
+        opacity: 0;
+        transform: translate3d(-24px, 0, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes hero-fade-none {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.hero-enter-up {
+    animation-name: hero-fade-up;
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+    animation-fill-mode: both;
+}
+
+.hero-enter-down {
+    animation-name: hero-fade-down;
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+    animation-fill-mode: both;
+}
+
+.hero-enter-left {
+    animation-name: hero-fade-left;
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+    animation-fill-mode: both;
+}
+
+.hero-enter-right {
+    animation-name: hero-fade-right;
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+    animation-fill-mode: both;
+}
+
+.hero-enter-none {
+    animation-name: hero-fade-none;
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+    animation-fill-mode: both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-enter-up,
+    .hero-enter-down,
+    .hero-enter-left,
+    .hero-enter-right,
+    .hero-enter-none {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
 }
