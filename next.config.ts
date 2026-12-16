@@ -6,6 +6,31 @@ const nextConfig: NextConfig = {
         formats: ["image/avif", "image/webp"],
         qualities: [60, 75],
     },
+    async redirects() {
+        return [
+            {
+                source: "/:path*",
+                has: [{ type: "host", value: "audyantonilaw.com" }],
+                destination: "https://www.audyantonilaw.com/:path*",
+                statusCode: 301,
+            },
+            {
+                source: "/en/practice-area/bankruptcy-insolvency-and-restructuring",
+                destination: "/en/practice-area/debt-restructuring-and-recovery",
+                statusCode: 301,
+            },
+            {
+                source: "/id/practice-area/bankruptcy-insolvency-and-restructuring",
+                destination: "/id/practice-area/debt-restructuring-and-recovery",
+                statusCode: 301,
+            },
+            {
+                source: "/practice-area/bankruptcy-insolvency-and-restructuring",
+                destination: "/en/practice-area/debt-restructuring-and-recovery",
+                statusCode: 301,
+            },
+        ];
+    },
     async headers() {
         return [
             {

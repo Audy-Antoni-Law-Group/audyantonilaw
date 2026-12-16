@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         lang,
         pathname: `our-people/${slug}`,
         title: `${partner.name} — ${partner.title}`,
-        description: partner.bio[0],
+        description: partner.metaDescription ?? partner.bio[0].slice(0, 152),
     });
 }
 

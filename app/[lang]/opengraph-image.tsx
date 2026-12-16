@@ -11,9 +11,14 @@ export function generateStaticParams() {
     return LOCALES.map((lang) => ({ lang }));
 }
 
+const TAGLINE = {
+    en: "Unlocking potential, safeguarding success.",
+    id: "Membuka potensi, menjaga keberhasilan.",
+} as const;
+
 const SUBTITLE = {
-    en: "Corporate Law · Litigation · Dispute Resolution · Commercial Advisory",
-    id: "Hukum Korporasi · Litigasi · Penyelesaian Sengketa · Konsultasi Komersial",
+    en: "Commercial Litigation · Debt Restructuring · White-Collar Crime · Energy & Mining",
+    id: "Litigasi Komersial · Restrukturisasi Utang · Pidana Korporasi · Energi & Pertambangan",
 } as const;
 
 export default async function OpenGraphImage({
@@ -114,7 +119,7 @@ export default async function OpenGraphImage({
                             color: "#FFFFFF",
                         }}
                     >
-                        Unlocking potential, safeguarding success.
+                        {TAGLINE[lang]}
                     </div>
                     <div
                         style={{

@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import type { Locale } from "@/utils/i18n";
 
 export const SITE_URL = "https://www.audyantonilaw.com";
-const SITE_NAME = "A&A Counsellors at Law";
-function getDefaultOgImage(lang: Locale) {
+const SITE_NAME = "Audy & Antoni";
+export function getDefaultOgImage(lang: Locale) {
     return {
         url: `/${lang}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "AUDY & ANTONI Counsellors at Law — Indonesian Law Firm",
+        alt:
+            lang === "id"
+                ? "AUDY & ANTONI Counsellors at Law — Firma Hukum Indonesia"
+                : "AUDY & ANTONI Counsellors at Law — Indonesian Law Firm",
     };
 }
 
@@ -52,19 +55,21 @@ export function buildPageMetadata({
     pathname,
     title,
     description,
+    absoluteTitle = false,
 }: {
     lang: Locale;
     pathname: string;
     title: string;
     description: string;
+    absoluteTitle?: boolean;
 }): Metadata {
-    const fullTitle = `${title} | ${SITE_NAME}`;
+    const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
     const url = getCanonicalUrl(lang, pathname);
 
     const ogImage = getDefaultOgImage(lang);
 
     return {
-        title,
+        title: absoluteTitle ? { absolute: title } : title,
         description,
         alternates: getPageAlternates(lang, pathname),
         openGraph: {

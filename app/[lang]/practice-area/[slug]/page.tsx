@@ -82,8 +82,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return buildPageMetadata({
         lang,
         pathname: `practice-area/${slug}`,
-        title: match.area.name,
-        description: truncateDescription(match.area.description),
+        title: match.area.seoTitle ?? match.area.name,
+        description:
+            match.area.metaDescription ??
+            truncateDescription(match.area.description),
     });
 }
 

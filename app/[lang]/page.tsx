@@ -1,5 +1,5 @@
 import { getDictionary } from "@/utils/get-dictionary";
-import { getPageAlternates } from "@/utils/canonical";
+import { buildPageMetadata } from "@/utils/canonical";
 import { resolveLocale } from "@/utils/i18n";
 import { heroImages } from "@/utils/hero-images";
 import Link from "next/link";
@@ -14,9 +14,14 @@ type PageProps = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { lang: rawLang } = await params;
     const lang = resolveLocale(rawLang);
-    return {
-        alternates: getPageAlternates(lang, ""),
-    };
+    const dict = await getDictionary(lang);
+    return buildPageMetadata({
+        lang,
+        pathname: "",
+        title: dict.home.seoTitle,
+        description: dict.meta.home,
+        absoluteTitle: true,
+    });
 }
 
 export default async function Home({ params }: PageProps) {

@@ -11,7 +11,8 @@
     },
     "home": {
         "title": "Unlocking potential, safeguarding success",
-        "description": "Providing modern legal solutions for complex challenges."
+        "description": "Providing modern legal solutions for complex challenges.",
+        "seoTitle": "Audy & Antoni | Jakarta Corporate, Litigation & Energy Law Firm"
     },
     "about": {
         "title": "About Our Firm",
@@ -63,6 +64,7 @@
                 "id": "audy-rahmat",
                 "name": "AUDY RAHMAT",
                 "title": "Partner",
+                "metaDescription": "Audy Rahmat, Partner at Audy & Antoni Jakarta — commercial litigation, debt recovery, PKPU (AKPI receiver), arbitration & white-collar crime defense.",
                 "email": "",
                 "bio": [
                     "Audy Rahmat is a Lawyer with decades of experience in corporate advisory, dispute resolution, and litigation. He oversees the Firm's general corporate matters as well as its dispute resolution and litigation practice, with a focus on complex commercial disputes arising from high-value commercial agreements and business transactions.",
@@ -77,16 +79,24 @@
                     "Indonesian Advocates Association (PERADI)",
                     "Receiver and Administrator (Asosiasi Kurator dan Pengurus Indonesia - AKPI)"
                 ],
-                "languages": ["Indonesia", "English"]
+                "languages": ["Indonesia", "English"],
+                "knowsAbout": [
+                    "Debt Restructuring and Debt Recovery",
+                    "PKPU and Bankruptcy Law (AKPI Receiver and Administrator)",
+                    "Commercial Litigation and Breach of Contract",
+                    "Commercial Arbitration (BANI and SIAC)",
+                    "Corporate Criminal Law, Corruption, and White-Collar Crime"
+                ]
             },
             {
                 "id": "andelton-antoni",
                 "name": "ANDELTON ANTONI",
                 "title": "Partner",
+                "metaDescription": "Andelton Antoni, Partner at Audy & Antoni Jakarta — energy, mining & oil-gas counsel, corporate criminal defense, commercial litigation & PKPU.",
                 "email": "",
                 "bio": [
                     "Andelton Antoni is an Indonesian lawyer and legal consultant with extensive experience in corporate advisory and litigation. He has practised at several leading law firms and has also served as in-house legal counsel within the mining and energy sector in Indonesia. His professional background combines transactional advisory, regulatory compliance, and dispute resolution, enabling him to advise clients on matters that involve complex commercial and operational considerations.",
-                    "He regularly assists domestic and foreign companies in relation to investment activities, corporate structuring, commercial transactions, and dispute resolution before Indonesian courts and in international arbitration proceedings. His practice spans a range of industries, with particular exposure to the energy, mining, and infrastructure sectors.",
+                    "He regularly assists domestic and foreign companies in relation to investment activities, corporate structuring, commercial transactions, and dispute resolution before Indonesian courts and in international arbitration proceedings. His practice spans a range of industries, with particular exposure to the energy, mining, oil and gas, and infrastructure sectors.",
                     "Antoni has experience handling significant business-related criminal matters, including cases involving money laundering, corruption, and white-collar crime, gained during his tenure at a leading Indonesian litigation law firm. He advises and represents clients in criminal proceedings arising from corporate activities and regulatory compliance issues.",
                     "In his corporate and project-related work, Antoni has advised on public private partnership (PPP) projects, infrastructure procurement, employment and labour law matters, land acquisition and compensation for mining operations, and cooperation arrangements with government entities. His experience includes advising on regulatory compliance and contractual arrangements in projects involving state-owned enterprises and regional governments.",
                     "On the contentious side, Antoni has represented corporate clients in a broad range of litigation matters, including commercial disputes, industrial relations disputes, bankruptcy and suspension of debt payment obligations (PKPU), and tax disputes arising in the context of insolvency and restructuring proceedings.",
@@ -96,7 +106,14 @@
                     "Pelita Harapan University, Bachelor of Law (SH)"
                 ],
                 "membership": ["Indonesian Advocates Association (PERADI)"],
-                "languages": ["Indonesia", "English"]
+                "languages": ["Indonesia", "English"],
+                "knowsAbout": [
+                    "Energy, Mining, Oil, and Gas Law in Indonesia",
+                    "Mining Land Acquisition, IUP/IUPK Compliance, and PPP Projects",
+                    "Corporate Criminal Law, Money Laundering, and White-Collar Crime",
+                    "Commercial Litigation, Breach of Contract, and International Arbitration",
+                    "Debt Restructuring, PKPU, and Bankruptcy"
+                ]
             }
         ]
     },
@@ -113,7 +130,7 @@
         "sectors": {
             "label": "Industries",
             "title": "Business Sectors",
-            "description": "Our expertise spans across diverse industries, providing tailored legal solutions for each sector's unique challenges.",
+            "description": "Our expertise spans across diverse industries, including energy, mining, oil and gas, banking, and infrastructure, providing tailored legal solutions for each sector's unique challenges.",
             "list": [
                 { "key": "mining", "name": "Mining" },
                 { "key": "oil-gas", "name": "Oil & Gas" },
@@ -140,13 +157,17 @@
             "areas": [
                 {
                     "slug": "civil-and-commercial-litigation",
-                    "name": "Civil & Commercial Litigation",
-                    "description": "The Firm represents corporate clients in civil and commercial litigation before Indonesian courts, within Indonesia's civil law system. The scope of work includes contractual disputes, shareholder and joint venture disputes, corporate governance claims, debt recovery, and other commercial claims arising from business transactions. The Firm advises clients from pre-litigation assessment through proceedings at the District Courts, High Courts, and the Supreme Court, including enforcement of judgments."
+                    "name": "Commercial Litigation & Breach of Contract",
+                    "seoTitle": "Commercial Litigation & Breach of Contract Lawyers Jakarta",
+                    "metaDescription": "Jakarta commercial litigation & breach of contract (wanprestasi) lawyers handling contract disputes, tort claims (PMH), shareholder disputes & enforcement.",
+                    "description": "The Firm represents domestic and international corporate clients in civil and commercial litigation before Indonesian courts, within Indonesia's civil law system. The scope of work includes breach of contract (wanprestasi) and commercial agreement disputes, unlawful act and tort claims (perbuatan melawan hukum / PMH), shareholder and joint venture disputes, corporate governance claims, commercial debt recovery, conservatory attachment (sita jaminan), and other business claims. The Firm advises clients from pre-litigation assessment and formal demand notices (somasi) through proceedings at the District Courts, High Courts, and the Supreme Court, including enforcement of judgments."
                 },
                 {
-                    "slug": "bankruptcy-insolvency-and-restructuring",
-                    "name": "Bankruptcy, Insolvency & Restructuring",
-                    "description": "The Firm advises corporate debtors, creditors, and financial stakeholders in bankruptcy and insolvency proceedings under Indonesian insolvency law, including suspension of debt payment obligations (PKPU). Services include representation before the Commercial Court, restructuring advisory, creditor negotiations, and disputes arising from insolvency and restructuring processes."
+                    "slug": "debt-restructuring-and-recovery",
+                    "name": "Debt Restructuring, PKPU & Debt Recovery",
+                    "seoTitle": "Debt Restructuring, PKPU & Debt Recovery Lawyers Jakarta",
+                    "metaDescription": "Jakarta debt restructuring, PKPU, bankruptcy & corporate debt recovery lawyers. Audy & Antoni advises creditors, debtors & lenders across Indonesia.",
+                    "description": "The Firm advises corporate debtors, domestic and foreign creditors, banks, and financial stakeholders in corporate debt restructuring, commercial debt recovery, bankruptcy, and insolvency proceedings under Indonesian insolvency law, including suspension of debt payment obligations (PKPU). Services include out-of-court debt workouts, formal debt collection and collateral enforcement, filing and defending PKPU and bankruptcy petitions before the Commercial Court, negotiating composition plans (homologasi), creditor committee representation, receiver and administrator advisory, and insolvency-related disputes."
                 },
                 {
                     "slug": "employment-and-industrial-relation",
@@ -156,7 +177,9 @@
                 {
                     "slug": "arbitration-and-alternative-dispute-resolution",
                     "name": "Arbitration & Alternative Dispute Resolution",
-                    "description": "The Firm represents corporate clients in domestic and international arbitration and alternative dispute resolution proceedings arising from commercial and investment disputes. The Firm regularly advises in arbitrations conducted under the rules of the Indonesian National Board of Arbitration (BANI) and international arbitration institutions, including the Singapore International Arbitration Centre (SIAC). Services include arbitration strategy, drafting and negotiation of arbitration agreements, representation in arbitral proceedings, interim measures, and assistance in enforcement or annulment of arbitral awards before Indonesian courts in accordance with Indonesian arbitration law."
+                    "seoTitle": "Commercial Arbitration Lawyers Indonesia (BANI & SIAC)",
+                    "metaDescription": "Jakarta commercial arbitration & ADR lawyers representing corporations in BANI, SIAC & international arbitration, award enforcement & contract disputes.",
+                    "description": "The Firm represents corporate clients in domestic and international arbitration and alternative dispute resolution proceedings arising from commercial, breach of contract, energy, mining, and investment disputes. The Firm regularly advises in arbitrations conducted under the rules of the Indonesian National Board of Arbitration (BANI) and international arbitration institutions, including the Singapore International Arbitration Centre (SIAC). Services include arbitration strategy, drafting and negotiation of arbitration agreements, representation in arbitral proceedings, interim measures, commercial mediation, and assistance in enforcement (eksekuatur) or annulment of domestic and foreign arbitral awards before Indonesian courts in accordance with Indonesian arbitration law."
                 },
                 {
                     "slug": "antitrust-and-competition",
@@ -165,13 +188,15 @@
                 },
                 {
                     "slug": "white-collar-criminal-litigation",
-                    "name": "Criminal Litigation Related White Collar Crime",
-                    "description": "The Firm represents corporate clients, directors, and officers in business-related criminal matters under Indonesian law, including cases involving fraud, embezzlement, breach of trust, corporate misconduct, and corruption-related offences. The Firm advises and represents clients in proceedings handled by law enforcement authorities, including the Corruption Eradication Commission (Komisi Pemberantasan Korupsi – KPK), the police, and public prosecutors. Services include legal assistance at the investigation, prosecution, and trial stages, as well as strategic advisory in relation to criminal risk management, asset seizure, and coordination with parallel civil, administrative, or regulatory proceedings and assistance in matters involving corporate liability and the potential exposure of directors and officers under Indonesian criminal law."
+                    "name": "Corporate Criminal Law & White-Collar Crime",
+                    "seoTitle": "Corporate Criminal & White-Collar Crime Lawyers Jakarta",
+                    "metaDescription": "Jakarta corporate criminal & white-collar defense lawyers for fraud, embezzlement, corruption (KPK), money laundering (TPPU) & corporate liability.",
+                    "description": "The Firm represents corporate clients, directors, commissioners, and officers in corporate criminal law and white-collar crime matters under Indonesian law, including fraud, embezzlement, breach of trust, corruption, bribery, money laundering (TPPU), and other corporate-related criminal offenses. The Firm advises and represents clients in proceedings handled by law enforcement authorities, including the Corruption Eradication Commission (Komisi Pemberantasan Korupsi – KPK), the Indonesian National Police, and public prosecutors. Services include legal assistance at the investigation, pretrial (praperadilan), prosecution, and trial stages, as well as strategic advisory on corporate criminal liability, criminal risk management, asset seizure, and coordination with parallel civil, administrative, or regulatory proceedings."
                 },
                 {
                     "slug": "state-administrative-disputes",
                     "name": "State Administrative Disputes",
-                    "description": "The Firm represents corporate clients in state administrative disputes arising from business activities and regulatory actions by government authorities. Services include challenging or defending administrative decisions, permits, and sanctions before the State Administrative Courts (Pengadilan Tata Usaha Negara), as well as appellate proceedings."
+                    "description": "The Firm represents corporate clients in state administrative disputes arising from business activities and regulatory actions by government authorities, including challenges to mining, energy, and commercial licensing decisions. Services include challenging or defending administrative decisions, permits, and sanctions before the State Administrative Courts (Pengadilan Tata Usaha Negara / PTUN), as well as appellate proceedings."
                 },
                 {
                     "slug": "tax",
@@ -191,27 +216,29 @@
                 {
                     "slug": "merger-and-acquisition",
                     "name": "Merger & Acquisition",
-                    "description": "The Firm advises on mergers, acquisitions, divestments, joint ventures, and corporate reorganisations involving private and public companies. The scope of work includes legal due diligence, transaction structuring, negotiation and drafting of share purchase agreements, asset transfer agreements, shareholders' agreements, and related transaction documents, as well as assistance with regulatory approvals and post-completion matters."
+                    "description": "The Firm advises on mergers, acquisitions, divestments, joint ventures, and corporate reorganisations involving private and public companies across Indonesia, including transactions in the energy, mining, oil and gas, and financial sectors. The scope of work includes legal due diligence, transaction structuring, negotiation and drafting of share purchase agreements, asset transfer agreements, shareholders' agreements, and related transaction documents, as well as assistance with regulatory approvals and post-completion matters."
                 },
                 {
                     "slug": "investment",
                     "name": "Investment",
-                    "description": "The Firm provides legal advice on domestic and foreign investment in Indonesia, including market entry, establishment of investment structures, compliance with investment regulations, and ongoing corporate governance matters. The Firm assists investors in structuring investments, negotiating investment and shareholders' arrangements, and liaising with relevant regulatory authorities."
+                    "description": "The Firm provides legal advice on domestic and foreign investment in Indonesia, including market entry, establishment of investment structures (PT PMA), regulatory compliance across energy, mining, oil and gas, and commercial sectors, and ongoing corporate governance matters. The Firm assists investors in structuring investments, negotiating investment and shareholders' arrangements, and liaising with relevant regulatory authorities."
                 },
                 {
                     "slug": "corporate-and-commercial",
                     "name": "Corporate and Commercial",
-                    "description": "The Firm advises on a broad range of corporate and commercial matters, including company formation, corporate governance, regulatory compliance, and general corporate advisory. Services include drafting, reviewing, and negotiating commercial agreements, as well as advising on contractual risk management and business operations."
+                    "description": "The Firm advises on a broad range of corporate and commercial matters, including company formation, corporate governance, regulatory compliance, and general corporate advisory across Indonesia's core industries including energy, mining, oil and gas, and manufacturing. Services include drafting, reviewing, and negotiating commercial agreements, as well as advising on contractual risk management and business operations."
                 },
                 {
                     "slug": "project-infrastructure-and-construction",
                     "name": "Project, Infrastructure & Construction",
-                    "description": "The Firm advises sponsors, developers, contractors, and other stakeholders on projects and infrastructure developments, including public private partnership (PPP) projects involving government and state-owned entities. Advisory services include project and PPP structuring, procurement and tender processes, drafting and negotiation of project, construction, and engineering contracts (including EPC and related agreements), compliance with sector-specific and public procurement regulations, and dispute-related advisory arising from project development and execution."
+                    "seoTitle": "Energy, Mining, Oil & Gas & Infrastructure Lawyers Indonesia",
+                    "metaDescription": "Jakarta lawyers for energy, mining (IUP/IUPK), oil & gas (PSC/SKK Migas), renewables, infrastructure, PPP/KPBU & EPC project contracts in Indonesia.",
+                    "description": "The Firm advises sponsors, developers, concession holders, operators, contractors, and other stakeholders on energy, mining, oil and gas, and infrastructure projects in Indonesia, including public private partnership (PPP/KPBU) projects involving government and state-owned entities. Advisory services include mining licensing (IUP/IUPK) and land acquisition, upstream and downstream oil and gas contracts (PSC/SKK Migas), renewable energy and power purchase agreements (PPA), project structuring, procurement and tender processes, drafting and negotiation of project, construction, and engineering contracts (including EPC and related agreements), compliance with sector-specific regulations, and project dispute advisory."
                 },
                 {
                     "slug": "banking-and-finance",
                     "name": "Banking & Finance",
-                    "description": "The Firm acts for lenders, borrowers, and financial institutions in banking and finance transactions. The scope of work includes advising on loan and financing structures, security and collateral arrangements, financing documentation, regulatory compliance, and restructuring of existing financing arrangements, including transactions with cross-border elements."
+                    "description": "The Firm acts for lenders, borrowers, and financial institutions in banking and finance transactions. The scope of work includes advising on loan and financing structures, security and collateral arrangements, financing documentation, regulatory compliance, and debt restructuring of existing financing arrangements, including transactions with cross-border elements."
                 },
                 {
                     "slug": "capital-markets",
@@ -264,11 +291,11 @@
         "email": ""
     },
     "meta": {
-        "home": "AUDY & ANTONI Counsellors at Law — a Jakarta law firm specializing in corporate law, M&A, commercial litigation, arbitration, and PKPU restructuring in Indonesia.",
-        "about": "Learn about AUDY & ANTONI Counsellors at Law, a trusted Jakarta law firm delivering strategic corporate, commercial, and dispute resolution counsel across Indonesia.",
-        "partners": "Meet the partners at AUDY & ANTONI Counsellors at Law in Jakarta — seasoned Indonesian corporate, M&A, banking, arbitration, and commercial litigation lawyers.",
-        "practices": "Explore our Indonesian legal practice areas — M&A, corporate, banking & finance, commercial litigation, PKPU bankruptcy, BANI/SIAC arbitration, and 18 sectors.",
-        "career": "Build your legal career at AUDY & ANTONI Counsellors at Law in Jakarta. Explore opportunities for associates and legal professionals in corporate and litigation law.",
-        "contact": "Contact AUDY & ANTONI Counsellors at Law in Kebayoran Baru, South Jakarta for corporate, M&A, litigation, arbitration, and commercial legal consultations."
+        "home": "Jakarta law firm for debt restructuring (PKPU) & recovery, white-collar crime defense, commercial litigation, arbitration, and energy, mining, oil & gas.",
+        "about": "About Audy & Antoni, an independent Jakarta law firm advising corporations on litigation, debt restructuring, white-collar crime, arbitration & energy law.",
+        "partners": "Meet the partners at Audy & Antoni Jakarta — seasoned Indonesian lawyers in PKPU restructuring, white-collar defense, litigation, arbitration & mining law.",
+        "practices": "Jakarta legal practice areas: debt restructuring & recovery, white-collar crime, commercial litigation, breach of contract, BANI/SIAC arbitration & energy.",
+        "career": "Build your legal career at Audy & Antoni in Jakarta. Explore opportunities for associates and legal professionals in corporate and litigation law.",
+        "contact": "Contact Audy & Antoni in South Jakarta for legal advice on debt restructuring, white-collar crime, commercial litigation, arbitration & energy/mining."
     }
 }

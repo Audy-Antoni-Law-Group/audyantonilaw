@@ -13,9 +13,15 @@ const STATIC_ROUTES = [
     "/contact-us",
 ] as const;
 
-export default function sitemap(): MetadataRoute.Sitemap {
-    const lastModified = new Date();
+const FLAGSHIP_PRACTICE_SLUGS = new Set([
+    "debt-restructuring-and-recovery",
+    "white-collar-criminal-litigation",
+    "civil-and-commercial-litigation",
+    "arbitration-and-alternative-dispute-resolution",
+    "project-infrastructure-and-construction",
+]);
 
+export default function sitemap(): MetadataRoute.Sitemap {
     const partnerIds = Array.from(
         new Set([
             ...enDict.partners.list.map((partner) => partner.id),
@@ -39,7 +45,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             const enUrl = getCanonicalUrl("en", route);
             entries.push({
                 url: getCanonicalUrl(lang, route),
-                lastModified,
                 changeFrequency: route === "" ? "weekly" : "monthly",
                 priority: route === "" ? 1.0 : 0.8,
                 alternates: {
@@ -57,9 +62,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
             const enUrl = getCanonicalUrl("en", partnerPath);
             entries.push({
                 url: getCanonicalUrl(lang, partnerPath),
-                lastModified,
                 changeFrequency: "monthly",
-                priority: 0.7,
+                priority: 0.75,
                 alternates: {
                     languages: {
                         en: enUrl,
@@ -75,9 +79,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
             const enUrl = getCanonicalUrl("en", practicePath);
             entries.push({
                 url: getCanonicalUrl(lang, practicePath),
-                lastModified,
                 changeFrequency: "monthly",
-                priority: 0.75,
+                priority: FLAGSHIP_PRACTICE_SLUGS.has(practiceSlug) ? 0.9 : 0.75,
                 alternates: {
                     languages: {
                         en: enUrl,

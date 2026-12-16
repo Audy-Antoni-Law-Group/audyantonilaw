@@ -28,9 +28,9 @@ function SectorRow({ sector }: SectorRowProps) {
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
             </div>
-            <h4 className="flex-1 font-serif text-lg tracking-wide text-neutral-300 transition-colors group-hover:text-white">
+            <h3 className="flex-1 font-serif text-lg tracking-wide text-neutral-300 transition-colors group-hover:text-white">
                 {sector.name}
-            </h4>
+            </h3>
         </div>
     );
 }

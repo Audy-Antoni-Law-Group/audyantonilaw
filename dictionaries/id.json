@@ -10,8 +10,9 @@
         "language": "Bahasa"
     },
     "home": {
-        "title": "Unlocking potential, safeguarding success",
-        "description": "Menyediakan solusi hukum modern untuk tantangan yang kompleks."
+        "title": "Membuka potensi, menjaga keberhasilan",
+        "description": "Menyediakan solusi hukum modern untuk tantangan yang kompleks.",
+        "seoTitle": "Audy & Antoni | Firma Hukum Litigasi, PKPU & Korporasi Jakarta"
     },
     "about": {
         "title": "Tentang Firma Kami",
@@ -63,6 +64,7 @@
                 "id": "audy-rahmat",
                 "name": "AUDY RAHMAT",
                 "title": "Partner",
+                "metaDescription": "Audy Rahmat, Partner Audy & Antoni Jakarta — advokat litigasi komersial, penagihan & restrukturisasi PKPU (Kurator AKPI), arbitrase & pidana korporasi.",
                 "email": "",
                 "bio": [
                     "Audy Rahmat adalah Advokat dengan pengalaman puluhan tahun dalam nasihat korporasi, penyelesaian sengketa, dan litigasi. Ia mengawasi urusan korporasi umum Firma serta praktik penyelesaian sengketa dan litigasi, dengan fokus pada sengketa komersial kompleks yang timbul dari perjanjian komersial bernilai tinggi dan transaksi bisnis.",
@@ -77,16 +79,24 @@
                     "Indonesian Advocates Association (PERADI)",
                     "Receiver and Administrator (Asosiasi Kurator dan Pengurus Indonesia - AKPI)"
                 ],
-                "languages": ["Indonesia", "English"]
+                "languages": ["Indonesia", "English"],
+                "knowsAbout": [
+                    "Restrukturisasi Utang dan Penagihan Utang",
+                    "PKPU dan Kepailitan (Kurator dan Pengurus AKPI)",
+                    "Litigasi Komersial, Wanprestasi, dan Perbuatan Melawan Hukum",
+                    "Arbitrase Komersial (BANI dan SIAC)",
+                    "Pidana Korporasi, Korupsi, dan Kejahatan Kerah Putih"
+                ]
             },
             {
                 "id": "andelton-antoni",
                 "name": "ANDELTON ANTONI",
                 "title": "Partner",
+                "metaDescription": "Andelton Antoni, Partner Audy & Antoni Jakarta — konsultan hukum energi, pertambangan & migas, pidana korporasi, litigasi komersial & PKPU.",
                 "email": "",
                 "bio": [
                     "Andelton Antoni adalah advokat dan konsultan hukum Indonesia dengan pengalaman luas dalam nasihat korporasi dan litigasi. Ia telah berpraktik di beberapa firma hukum terkemuka dan juga pernah menjabat sebagai penasihat hukum internal di sektor pertambangan dan energi di Indonesia. Latar belakang profesionalnya menggabungkan nasihat transaksional, kepatuhan regulasi, dan penyelesaian sengketa, memungkinkannya memberikan nasihat kepada klien mengenai urusan yang melibatkan pertimbangan komersial dan operasional yang kompleks.",
-                    "Ia secara rutin membantu perusahaan domestik dan asing terkait kegiatan investasi, merger dan akuisisi, strukturisasi korporasi, transaksi komersial, dan penyelesaian sengketa di pengadilan Indonesia dan dalam proses arbitrase internasional. Praktiknya mencakup berbagai industri, dengan eksposur khusus pada sektor energi, pertambangan, dan infrastruktur.",
+                    "Ia secara rutin membantu perusahaan domestik dan asing terkait kegiatan investasi, merger dan akuisisi, strukturisasi korporasi, transaksi komersial, dan penyelesaian sengketa di pengadilan Indonesia dan dalam proses arbitrase internasional. Praktiknya mencakup berbagai industri, dengan eksposur khusus pada sektor energi, pertambangan, minyak dan gas bumi, serta infrastruktur.",
                     "Antoni memiliki pengalaman menangani perkara pidana terkait bisnis yang signifikan, termasuk kasus yang melibatkan pencucian uang, korupsi, dan kejahatan kerah putih, yang diperoleh selama masa kerjanya di firma hukum litigasi terkemuka Indonesia. Ia memberikan nasihat dan mewakili klien dalam proses pidana yang timbul dari kegiatan korporasi dan permasalahan kepatuhan regulasi.",
                     "Dalam pekerjaan korporasi dan terkait proyeknya, Antoni telah memberikan nasihat mengenai proyek kerjasama pemerintah dan badan usaha (KPBU), pengadaan infrastruktur, urusan hukum ketenagakerjaan dan perburuhan, pembebasan lahan dan kompensasi untuk operasi pertambangan, dan pengaturan kerjasama dengan entitas pemerintah. Pengalamannya mencakup nasihat mengenai kepatuhan regulasi dan pengaturan kontraktual dalam proyek yang melibatkan badan usaha milik negara dan pemerintah daerah.",
                     "Pada sisi sengketa, Antoni telah mewakili klien korporasi dalam berbagai perkara litigasi, termasuk sengketa komersial, sengketa hubungan industrial, kepailitan dan penundaan kewajiban pembayaran utang (PKPU), dan sengketa pajak yang timbul dalam konteks proses insolvensi dan restrukturisasi.",
@@ -94,7 +104,14 @@
                 ],
                 "education": ["Universitas Pelita Harapan, Sarjana Hukum (SH)"],
                 "membership": ["Indonesian Advocates Association (PERADI)"],
-                "languages": ["Indonesia", "English"]
+                "languages": ["Indonesia", "English"],
+                "knowsAbout": [
+                    "Hukum Energi, Pertambangan, Minyak, dan Gas Bumi (Migas)",
+                    "Pembebasan Lahan Tambang, IUP/IUPK, dan Proyek KPBU",
+                    "Pidana Korporasi, Pencucian Uang, dan Kejahatan Kerah Putih",
+                    "Litigasi Komersial, Wanprestasi, dan Arbitrase Internasional",
+                    "Restrukturisasi Utang, PKPU, dan Kepailitan"
+                ]
             }
         ]
     },
@@ -111,10 +128,10 @@
         "sectors": {
             "label": "Sektor Bisnis",
             "title": "Industri yang Kami Layani",
-            "description": "Keahlian kami mencakup berbagai industri, menyediakan solusi hukum yang disesuaikan untuk tantangan unik setiap sektor.",
+            "description": "Keahlian kami mencakup berbagai industri, termasuk energi, pertambangan, minyak dan gas bumi, perbankan, dan infrastruktur, dengan solusi hukum yang disesuaikan untuk tantangan unik setiap sektor.",
             "list": [
                 { "key": "mining", "name": "Pertambangan" },
-                { "key": "oil-gas", "name": "Minyak & Gas" },
+                { "key": "oil-gas", "name": "Minyak & Gas Bumi" },
                 { "key": "banking", "name": "Perbankan" },
                 { "key": "energy-renewables", "name": "Energi & Energi Terbarukan" },
                 { "key": "land-property", "name": "Tanah & Properti" },
@@ -138,13 +155,17 @@
             "areas": [
                 {
                     "slug": "civil-and-commercial-litigation",
-                    "name": "Litigasi Perdata & Komersial",
-                    "description": "Firma mewakili klien korporasi dalam litigasi perdata dan komersial di pengadilan Indonesia, dalam sistem hukum perdata Indonesia. Ruang lingkup pekerjaan mencakup sengketa kontraktual, sengketa pemegang saham dan usaha patungan, klaim tata kelola korporasi, penagihan utang, dan klaim komersial lain yang timbul dari transaksi bisnis. Firma memberikan nasihat kepada klien dari penilaian pra-litigasi hingga proses persidangan di Pengadilan Negeri, Pengadilan Tinggi, dan Mahkamah Agung, termasuk pelaksanaan putusan."
+                    "name": "Litigasi Komersial & Wanprestasi",
+                    "seoTitle": "Pengacara Litigasi Komersial & Wanprestasi Jakarta",
+                    "metaDescription": "Advokat litigasi komersial & gugatan wanprestasi di Jakarta. Penanganan sengketa kontrak bisnis, PMH, sengketa pemegang saham & eksekusi putusan.",
+                    "description": "Firma mewakili klien korporasi domestik dan internasional dalam litigasi perdata dan komersial di pengadilan Indonesia, dalam sistem hukum perdata Indonesia. Ruang lingkup pekerjaan mencakup gugatan wanprestasi (breach of contract) dan sengketa perjanjian komersial, gugatan perbuatan melawan hukum (PMH), sengketa pemegang saham dan usaha patungan, klaim tata kelola korporasi, penagihan utang komersial, sita jaminan, dan klaim bisnis lainnya. Firma memberikan nasihat kepada klien dari penilaian pra-litigasi dan penerbitan somasi hingga proses persidangan di Pengadilan Negeri, Pengadilan Tinggi, dan Mahkamah Agung, termasuk pelaksanaan eksekusi putusan."
                 },
                 {
-                    "slug": "bankruptcy-insolvency-and-restructuring",
-                    "name": "Kepailitan, Insolvensi & Restrukturisasi",
-                    "description": "Firma memberikan nasihat kepada debitor korporasi, kreditor, dan pemangku kepentingan keuangan dalam proses kepailitan dan insolvensi berdasarkan hukum insolvensi Indonesia, termasuk penundaan kewajiban pembayaran utang (PKPU). Layanan mencakup representasi di Pengadilan Niaga, nasihat restrukturisasi, negosiasi kreditor, dan sengketa yang timbul dari proses insolvensi dan restrukturisasi."
+                    "slug": "debt-restructuring-and-recovery",
+                    "name": "Restrukturisasi Utang, PKPU & Penagihan",
+                    "seoTitle": "Pengacara Restrukturisasi Utang, PKPU & Penagihan Jakarta",
+                    "metaDescription": "Advokat restrukturisasi utang, penagihan utang korporasi, PKPU & kepailitan di Jakarta. Audy & Antoni mewakili kreditor, debitor & bank di Indonesia.",
+                    "description": "Firma memberikan pendampingan hukum kepada debitor korporasi, kreditor domestik maupun asing, perbankan, dan pemangku kepentingan keuangan dalam restrukturisasi utang, penagihan utang komersial (debt recovery), kepailitan, dan insolvensi berdasarkan hukum insolvensi Indonesia, termasuk penundaan kewajiban pembayaran utang (PKPU). Layanan mencakup negosiasi restrukturisasi utang di luar pengadilan, penagihan utang dan eksekusi jaminan, pengajuan atau pembelaan permohonan PKPU dan kepailitan di Pengadilan Niaga, penyusunan proposal perdamaian (homologasi), negosiasi kreditor, nasihat kurator dan pengurus (AKPI), serta sengketa yang timbul dari proses insolvensi dan restrukturisasi."
                 },
                 {
                     "slug": "employment-and-industrial-relation",
@@ -154,7 +175,9 @@
                 {
                     "slug": "arbitration-and-alternative-dispute-resolution",
                     "name": "Arbitrase & Penyelesaian Sengketa Alternatif",
-                    "description": "Firma mewakili klien korporasi dalam arbitrase domestik dan internasional serta proses penyelesaian sengketa alternatif yang timbul dari sengketa komersial dan investasi. Firma secara rutin memberikan nasihat dalam arbitrase yang dilaksanakan berdasarkan peraturan Badan Arbitrase Nasional Indonesia (BANI) dan lembaga arbitrase internasional, termasuk Singapore International Arbitration Centre (SIAC). Layanan mencakup strategi arbitrase, penyusunan dan negosiasi perjanjian arbitrase, representasi dalam proses arbitrase, tindakan sementara, dan bantuan dalam pelaksanaan atau pembatalan putusan arbitrase di pengadilan Indonesia sesuai dengan hukum arbitrase Indonesia."
+                    "seoTitle": "Pengacara Arbitrase BANI, SIAC & Sengketa Bisnis Jakarta",
+                    "metaDescription": "Advokat arbitrase komersial Jakarta untuk perkara BANI, SIAC & arbitrase internasional, eksekusi dan pembatalan putusan, serta mediasi bisnis.",
+                    "description": "Firma mewakili klien korporasi dalam arbitrase domestik dan internasional serta proses penyelesaian sengketa alternatif yang timbul dari sengketa komersial, wanprestasi kontrak, energi, pertambangan, dan investasi. Firma secara rutin memberikan nasihat dalam arbitrase yang dilaksanakan berdasarkan peraturan Badan Arbitrase Nasional Indonesia (BANI) dan lembaga arbitrase internasional, termasuk Singapore International Arbitration Centre (SIAC). Layanan mencakup strategi arbitrase, penyusunan dan negosiasi perjanjian arbitrase, representasi dalam proses arbitrase, tindakan sementara, mediasi komersial, dan bantuan dalam pelaksanaan (eksekuatur) atau pembatalan putusan arbitrase domestik maupun asing di pengadilan Indonesia sesuai dengan hukum arbitrase Indonesia."
                 },
                 {
                     "slug": "antitrust-and-competition",
@@ -163,13 +186,15 @@
                 },
                 {
                     "slug": "white-collar-criminal-litigation",
-                    "name": "Litigasi Pidana Terkait Kejahatan Korporasi",
-                    "description": "Firma mewakili klien korporasi, direktur, dan pejabat dalam perkara pidana terkait bisnis berdasarkan hukum Indonesia, termasuk kasus yang melibatkan penipuan, penggelapan, pengkhianatan kepercayaan, pelanggaran korporasi, dan tindak pidana terkait korupsi. Firma memberikan nasihat dan mewakili klien dalam proses yang ditangani oleh aparat penegak hukum, termasuk Komisi Pemberantasan Korupsi (KPK), kepolisian, dan jaksa penuntut umum. Layanan mencakup bantuan hukum pada tahap penyidikan, penuntutan, dan persidangan, serta nasihat strategis terkait manajemen risiko pidana, penyitaan aset, dan koordinasi dengan proses perdata, administratif, atau regulasi paralel, serta bantuan dalam urusan yang melibatkan pertanggungjawaban korporasi dan potensi eksposur direktur dan pejabat berdasarkan hukum pidana Indonesia."
+                    "name": "Pidana Korporasi & Kejahatan Kerah Putih",
+                    "seoTitle": "Pengacara Pidana Korporasi & Kejahatan Kerah Putih Jakarta",
+                    "metaDescription": "Advokat pidana korporasi & kejahatan kerah putih Jakarta untuk perkara penipuan, penggelapan, korupsi (KPK/Tipikor), TPPU & tanggung jawab korporasi.",
+                    "description": "Firma mewakili klien korporasi, direktur, komisaris, dan pejabat dalam perkara pidana korporasi dan kejahatan kerah putih (white-collar crime) berdasarkan hukum Indonesia, meliputi tindak pidana penipuan, penggelapan, pengkhianatan kepercayaan, korupsi, suap, tindak pidana pencucian uang (TPPU), dan tindak pidana korporasi lainnya. Firma memberikan nasihat dan mewakili klien dalam proses yang ditangani oleh aparat penegak hukum, termasuk Komisi Pemberantasan Korupsi (KPK), kepolisian, dan kejaksaan. Layanan mencakup bantuan hukum pada tahap penyidikan, praperadilan, penuntutan, dan persidangan, serta nasihat strategis terkait pertanggungjawaban pidana korporasi, manajemen risiko pidana, penyitaan aset, dan koordinasi dengan proses perdata, administratif, atau regulasi paralel."
                 },
                 {
                     "slug": "state-administrative-disputes",
                     "name": "Sengketa Tata Usaha Negara",
-                    "description": "Firma mewakili klien korporasi dalam sengketa tata usaha negara yang timbul dari kegiatan bisnis dan tindakan regulasi oleh otoritas pemerintah. Layanan mencakup menggugat atau membela keputusan administratif, izin, dan sanksi di Pengadilan Tata Usaha Negara, serta proses banding."
+                    "description": "Firma mewakili klien korporasi dalam sengketa tata usaha negara yang timbul dari kegiatan bisnis dan tindakan regulasi oleh otoritas pemerintah, termasuk sengketa pencabutan izin pertambangan, energi, dan perizinan usaha. Layanan mencakup menggugat atau membela keputusan administratif, izin, dan sanksi di Pengadilan Tata Usaha Negara (PTUN), serta proses banding."
                 },
                 {
                     "slug": "tax",
@@ -189,27 +214,29 @@
                 {
                     "slug": "merger-and-acquisition",
                     "name": "Merger & Akuisisi",
-                    "description": "Firma memberikan nasihat mengenai merger, akuisisi, divestasi, usaha patungan, dan reorganisasi korporasi yang melibatkan perusahaan swasta dan publik. Ruang lingkup pekerjaan mencakup uji tuntas hukum, strukturisasi transaksi, negosiasi dan penyusunan perjanjian jual beli saham, perjanjian pengalihan aset, perjanjian pemegang saham, dan dokumen transaksi terkait, serta bantuan dalam persetujuan regulasi dan urusan pasca-penyelesaian."
+                    "description": "Firma memberikan nasihat mengenai merger, akuisisi, divestasi, usaha patungan, dan reorganisasi korporasi yang melibatkan perusahaan swasta dan publik di Indonesia, termasuk transaksi di sektor energi, pertambangan, minyak dan gas bumi, serta keuangan. Ruang lingkup pekerjaan mencakup uji tuntas hukum, strukturisasi transaksi, negosiasi dan penyusunan perjanjian jual beli saham, perjanjian pengalihan aset, perjanjian pemegang saham, dan dokumen transaksi terkait, serta bantuan dalam persetujuan regulasi dan urusan pasca-penyelesaian."
                 },
                 {
                     "slug": "investment",
                     "name": "Investasi",
-                    "description": "Firma memberikan nasihat hukum mengenai investasi domestik dan asing di Indonesia, termasuk masuk pasar, pembentukan struktur investasi, kepatuhan terhadap peraturan investasi, dan urusan tata kelola korporasi berkelanjutan. Firma membantu investor dalam menyusun struktur investasi, menegosiasikan pengaturan investasi dan pemegang saham, serta berkoordinasi dengan otoritas regulasi terkait."
+                    "description": "Firma memberikan nasihat hukum mengenai investasi domestik dan asing di Indonesia, termasuk masuk pasar, pembentukan struktur investasi (PT PMA), kepatuhan terhadap peraturan investasi di sektor energi, pertambangan, minyak dan gas bumi, serta urusan tata kelola korporasi berkelanjutan. Firma membantu investor dalam menyusun struktur investasi, menegosiasikan pengaturan investasi dan pemegang saham, serta berkoordinasi dengan otoritas regulasi terkait."
                 },
                 {
                     "slug": "corporate-and-commercial",
                     "name": "Korporasi dan Komersial",
-                    "description": "Firma memberikan nasihat mengenai berbagai urusan korporasi dan komersial, termasuk pendirian perusahaan, tata kelola korporasi, kepatuhan regulasi, dan nasihat korporasi umum. Layanan mencakup penyusunan, penelaahan, dan negosiasi perjanjian komersial, serta nasihat mengenai manajemen risiko kontraktual dan operasi bisnis."
+                    "description": "Firma memberikan nasihat mengenai berbagai urusan korporasi dan komersial, termasuk pendirian perusahaan, tata kelola korporasi, kepatuhan regulasi, dan nasihat korporasi umum di berbagai sektor termasuk energi, pertambangan, minyak dan gas bumi, dan manufaktur. Layanan mencakup penyusunan, penelaahan, dan negosiasi perjanjian komersial, serta nasihat mengenai manajemen risiko kontraktual dan operasi bisnis."
                 },
                 {
                     "slug": "project-infrastructure-and-construction",
                     "name": "Proyek, Infrastruktur & Konstruksi",
-                    "description": "Firma memberikan nasihat kepada sponsor, pengembang, kontraktor, dan pemangku kepentingan lain mengenai proyek dan pengembangan infrastruktur, termasuk proyek kerjasama pemerintah dan badan usaha (KPBU) yang melibatkan pemerintah dan badan usaha milik negara. Layanan penasihat mencakup strukturisasi proyek dan KPBU, proses pengadaan dan tender, penyusunan dan negosiasi kontrak proyek, konstruksi, dan rekayasa (termasuk EPC dan perjanjian terkait), kepatuhan terhadap regulasi sektor khusus dan pengadaan publik, serta nasihat terkait sengketa yang timbul dari pengembangan dan pelaksanaan proyek."
+                    "seoTitle": "Pengacara Energi, Pertambangan, Migas & Infrastruktur Indonesia",
+                    "metaDescription": "Advokat Jakarta untuk proyek energi, pertambangan (IUP/IUPK), minyak & gas bumi (PSC/SKK Migas), EBT, infrastruktur, KPBU & kontrak EPC di Indonesia.",
+                    "description": "Firma memberikan nasihat kepada sponsor, pengembang, pemegang izin, operator, kontraktor, dan pemangku kepentingan lain mengenai proyek energi, pertambangan, minyak dan gas bumi (migas), serta pengembangan infrastruktur di Indonesia, termasuk proyek kerjasama pemerintah dan badan usaha (KPBU) yang melibatkan pemerintah dan BUMN. Layanan penasihat mencakup perizinan pertambangan (IUP/IUPK) dan pembebasan lahan tambang, kontrak hulu dan hilir migas (PSC/SKK Migas), energi terbarukan dan perjanjian jual beli listrik (PPA), strukturisasi proyek, pengadaan dan tender, kontrak konstruksi dan EPC, kepatuhan regulasi ESDM dan sektor khusus, serta nasihat sengketa proyek."
                 },
                 {
                     "slug": "banking-and-finance",
                     "name": "Perbankan & Keuangan",
-                    "description": "Firma bertindak untuk pemberi pinjaman, peminjam, dan lembaga keuangan dalam transaksi perbankan dan keuangan. Ruang lingkup pekerjaan mencakup nasihat mengenai struktur pinjaman dan pembiayaan, pengaturan jaminan dan agunan, dokumentasi pembiayaan, kepatuhan regulasi, dan restrukturisasi pengaturan pembiayaan yang ada, termasuk transaksi dengan elemen lintas batas."
+                    "description": "Firma bertindak untuk pemberi pinjaman, peminjam, dan lembaga keuangan dalam transaksi perbankan dan keuangan. Ruang lingkup pekerjaan mencakup nasihat mengenai struktur pinjaman dan pembiayaan, pengaturan jaminan dan agunan, dokumentasi pembiayaan, kepatuhan regulasi, dan restrukturisasi utang atas pengaturan pembiayaan yang ada, termasuk transaksi dengan elemen lintas batas."
                 },
                 {
                     "slug": "capital-markets",
@@ -262,11 +289,11 @@
         "email": ""
     },
     "meta": {
-        "home": "AUDY & ANTONI Counsellors at Law — firma hukum di Jakarta yang berfokus pada hukum korporasi, M&A, litigasi komersial, arbitrase, dan restrukturisasi PKPU.",
-        "about": "Tentang AUDY & ANTONI Counsellors at Law, firma hukum terpercaya di Jakarta yang memberikan layanan hukum korporasi, komersial, dan penyelesaian sengketa di Indonesia.",
-        "partners": "Kenali para partner di AUDY & ANTONI Counsellors at Law Jakarta — advokat berpengalaman dalam hukum korporasi, M&A, perbankan, arbitrase, dan litigasi komersial.",
-        "practices": "Jelajahi bidang praktik hukum kami di Indonesia — M&A, korporasi, perbankan & keuangan, litigasi komersial, kepailitan PKPU, arbitrase BANI/SIAC, dan 18 sektor bisnis.",
-        "career": "Bangun karir hukum Anda bersama AUDY & ANTONI Counsellors at Law di Jakarta. Temukan peluang karir bagi advokat dan profesional hukum korporasi serta litigasi.",
-        "contact": "Hubungi AUDY & ANTONI Counsellors at Law di Kebayoran Baru, Jakarta Selatan untuk konsultasi hukum korporasi, M&A, litigasi, arbitrase, dan komersial."
+        "home": "Firma hukum Jakarta untuk restrukturisasi utang (PKPU) & penagihan, pidana korporasi & kerah putih, litigasi komersial, wanprestasi, arbitrase, dan migas.",
+        "about": "Tentang Audy & Antoni, firma hukum independen di Jakarta untuk litigasi komersial, restrukturisasi utang, pidana korporasi, arbitrase & hukum energi.",
+        "partners": "Kenali para partner Audy & Antoni Jakarta — advokat berpengalaman di PKPU & restrukturisasi utang, pidana korporasi, litigasi, arbitrase & pertambangan.",
+        "practices": "Bidang praktik hukum Jakarta: restrukturisasi utang & penagihan, pidana korporasi, litigasi komersial & wanprestasi, arbitrase BANI/SIAC & energi/migas.",
+        "career": "Bangun karir hukum Anda bersama Audy & Antoni di Jakarta. Temukan peluang karir bagi advokat dan profesional hukum korporasi serta litigasi.",
+        "contact": "Hubungi Audy & Antoni di Jakarta Selatan untuk konsultasi restrukturisasi utang, pidana korporasi, litigasi komersial, wanprestasi, arbitrase & migas."
     }
 }

@@ -2,11 +2,13 @@ export type Partner = {
     id: string;
     name: string;
     title: string;
+    metaDescription?: string;
     email?: string;
     bio: string[];
     education?: string[];
     membership?: string[];
     languages?: string[];
+    knowsAbout?: string[];
 };
 
 export type BusinessSectorItem = {
@@ -17,6 +19,8 @@ export type BusinessSectorItem = {
 export type PracticeArea = {
     slug: string;
     name: string;
+    seoTitle?: string;
+    metaDescription?: string;
     description: string;
 };
 
@@ -34,6 +38,7 @@ export type Dictionary = {
     home: {
         title: string;
         description: string;
+        seoTitle: string;
     };
     about: {
         title: string;
